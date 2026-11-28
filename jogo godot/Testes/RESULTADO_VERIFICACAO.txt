@@ -1,0 +1,99 @@
+Godot 4.7.2, execução headless.
+94 verificações aprovadas, sem erros nos testes.
+
+PASSOU: Menu inicia fechado para gameplay
+PASSOU: Novo jogo inicia sessão
+PASSOU: Start/Esc configurados
+PASSOU: Preparação do progresso de combate
+PASSOU: Save gravado em disco
+PASSOU: Vida codificada
+PASSOU: Vector2 serializado
+PASSOU: Recursos de itens descartados preservados
+PASSOU: Catálogo de áudio carregado
+PASSOU: Mute independente
+PASSOU: Start salva e abre menu
+PASSOU: Menu mantém save
+PASSOU: Continue aceito
+PASSOU: Player do menu não sobrescreve vida salva
+PASSOU: Continue retorna à posição
+PASSOU: Ferramentas continuam pessoais
+PASSOU: Continue abre o save de outro processo
+PASSOU: Sala persistida
+PASSOU: Posição restaurada após fechar
+PASSOU: Vida restaurada após fechar
+PASSOU: Bateria restaurada
+PASSOU: Inventário pessoal P2 persistido
+PASSOU: Chave persistida
+PASSOU: Tentáculos eliminados continuam removidos
+PASSOU: Arena começa na Lula
+PASSOU: Arena fornece equipamento
+PASSOU: Arena tem save próprio
+PASSOU: Arena preserva campanha
+PASSOU: Arena avança para TI
+PASSOU: Índice da sequência atualizado
+PASSOU: Vida do Zelador restaurável
+PASSOU: Recompensa da Lula configurada
+PASSOU: Campanha permanece na sala após vitória
+PASSOU: Lula deixa chave para a porta
+PASSOU: Opções cabem na tela
+PASSOU: Caixa música afeta somente música
+PASSOU: Caixa efeitos funciona
+PASSOU: Painel fecha
+PASSOU: P2 criado em cooperativo
+PASSOU: Save de dois jogadores
+PASSOU: Posições independentes P1/P2
+PASSOU: HP individual persistido
+PASSOU: Baterias independentes persistidas
+PASSOU: Restauração aplica o perfil correto a cada player
+PASSOU: Efeito é reproduzido
+PASSOU: Limite de efeitos simultâneos
+PASSOU: Cópia .bak recupera save interrompido
+PASSOU: Menu e cena 2 usam a mesma trilha
+PASSOU: Enfermagem usa trilha própria
+PASSOU: Cada arena usa uma trilha diferente
+PASSOU: Arquivos musicais distintos
+PASSOU: Passos 10 dB abaixo da versão anterior
+PASSOU: Vinheta de game over substitui fundo
+PASSOU: Trilha retorna após a morte
+PASSOU: Tinta atravessa corpo marcado e acerta parede normal
+PASSOU: Outros projéteis preservam colisão original
+PASSOU: Colisor continua impedindo o player de atravessar
+PASSOU: Cena real do zumbi UV herda áudio de caminhada
+PASSOU: Zumbi vocaliza enquanto anda
+PASSOU: Porta da cena 2 tem destino válido
+PASSOU: Sem chave/energia, porta não libera
+PASSOU: Só chave ainda exige energia
+PASSOU: Chave da Lula e quadro ligado liberam porta
+PASSOU: Energia sozinha não libera porta
+PASSOU: Troca por porta bloqueada no modo chefes
+PASSOU: Porta entra de verdade na sala de TI na campanha
+PASSOU: Marcador de entrada resolvido
+PASSOU: Barreira da Lula marcada na cena real
+PASSOU: Drop da chave dispara som
+PASSOU: Saídas reais da arena bloqueadas
+PASSOU: Vitória na Lula avança automaticamente mesmo com portas bloqueadas
+PASSOU: Morte real toca game over antes de retornar
+PASSOU: Checkpoint devolve personagem e trilha da sala
+PASSOU: Checkpoint contém retrato independente do mundo
+PASSOU: Lula viva bloqueia saída também na campanha
+PASSOU: Autosave captura dois tentáculos destruídos
+PASSOU: Morte restaura todos os tentáculos do checkpoint de entrada
+PASSOU: Cache atual não ressuscita progresso posterior ao checkpoint
+PASSOU: Checkpoint intermediário preserva seu estado, sem zerar arbitrariamente a luta
+PASSOU: Start volta ao menu
+PASSOU: Continue abre o save de combate
+PASSOU: Continue conserva os três tentáculos destruídos
+PASSOU: Morte após Continue retorna ao checkpoint, não ao save do Start
+PASSOU: Checkpoint antigo reinicia cena sem reaplicar o autosave da batalha
+PASSOU: Vitória libera saída na campanha
+PASSOU: Zelador inicia na primeira fase
+PASSOU: Preparação de combate avançado salva
+PASSOU: Morte restaura vida e dificuldade inicial do Zelador
+PASSOU: Professor.exe recupera a energia registrada no checkpoint
+PASSOU: Relógio da batalha não recupera o tempo acumulado do autosave
+PASSOU: Primeira rajada após morte tem uma guiada e uma explosiva
+PASSOU: Continue preserva vida e fase avançada do Zelador
+PASSOU: Morte após Continue também reinicia a fase do Zelador
+PASSOU: Batalha de TI retorna ativa
+
+Aviso de malha de navegação preexistente na Lula. Controles físicos e exportação Web não testados.

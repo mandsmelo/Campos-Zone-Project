@@ -1,0 +1,174 @@
+[
+  {
+    "perguntas": [
+      "recuperar vida",
+      "recupero a vida",
+      "recupero vida",
+      "recuperar a vida",
+      "recuperar coracao",
+      "recuperar os coracoes",
+      "curar",
+      "cura",
+      "filtro",
+      "bebedouro",
+      "beber agua",
+      "ganhar vida",
+      "encher a vida",
+      "recuperar saude"
+    ],
+    "resposta": "Procure um filtro de água (bebedouro), aproxime-se e interaja com o jogador ferido. {interagir} Aguarde a animação de beber: cada uso recupera um coração. O filtro tem dois usos antes de ficar vazio; com a vida cheia, não consome água. No cooperativo, quem interage recebe a recuperação. Pilhas recuperam bateria, não vida."
+  },
+  {
+    "perguntas": [
+      "todos os objetivos",
+      "objetivos do jogo",
+      "qual o objetivo do jogo",
+      "como zerar",
+      "como terminar o jogo",
+      "campanha completa",
+      "qual a historia",
+      "historia do jogo"
+    ],
+    "resposta": "Na demo, explore o campus durante o surto e abra caminho entre as salas. Siga a apresentação e converse com Stella; explore a enfermagem, restaure a energia e encontre ferramentas. O notebook abre fechaduras eletrônicas pelo minigame; o alicate corta grades. Explore TI, encontre armas, a UV e os fusíveis necessários. Na arena da Lula, destrua os tentáculos com o guindaste e depois acerte a chefe. Na campanha, recolha a chave deixada por ela e use a porta de TI com o quadro correspondente ligado. Na última arena, derrote o Zelador por sobrecarga nas poças e desligue o Professor.exe pelo quadro. A demo termina depois desses dois chefes. Pergunte pelo objetivo atual para receber a próxima etapa da sua sala."
+  },
+  {
+    "perguntas": [
+      "diferenca das lanternas",
+      "diferenca entre as lanternas",
+      "lanterna normal e uv"
+    ],
+    "resposta": "A lanterna normal ilumina áreas escuras e fica bloqueada quando a iluminação da sala está ligada. A UV funciona também no claro e afasta zumbis no seu alcance, sem causar dano. Ela não garante proteção contra chefes. Ambas consomem bateria; a arma elétrica usa essa mesma carga. Cada jogador carrega uma lanterna. Ao trocar, deixa a anterior no chão. Mantenha o comando pressionado: {lanterna}"
+  },
+  {
+    "perguntas": [
+      "jogar em dupla",
+      "como funciona o cooperativo",
+      "jogador 2 nao",
+      "player 2 nao",
+      "quem pode usar",
+      "dividir os itens"
+    ],
+    "resposta": "Cada jogador tem seu inventário e seus comandos. Alicate e notebook só podem ser usados por quem os carrega; cada um equipa sua própria lanterna e arma. Aproxime o jogador que vai pegar ou usar o objeto e pressione a interação dele. {interagir} No painel da IA, selecione o jogador correto para consultar seu equipamento. No guindaste, um pode mover a garra enquanto o outro aciona a descida."
+  },
+  {
+    "perguntas": [
+      "sem agua",
+      "acabou a agua",
+      "filtro vazio",
+      "bebedouro vazio"
+    ],
+    "resposta": "O filtro fica vazio depois dos dois usos. Não continue gastando interações nele: procure outro bebedouro que ainda tenha água. Cada uso recupera um coração; pilhas e a estação de recarga não recuperam vida."
+  },
+  {
+    "perguntas": [
+      "buraco preto",
+      "cai no buraco",
+      "cair no buraco"
+    ],
+    "resposta": "Os buracos abertos no chão são perigosos: pisar neles causa morte instantânea. Contorne-os. Descer a garra num buraco sem tentáculo exposto não elimina esse ponto."
+  },
+  {
+    "perguntas": [
+      "tinta",
+      "escorreg",
+      "oleo"
+    ],
+    "resposta": "Desvie das bolas de tinta da Lula e das poças. As poças podem fazer você escorregar em direção a um tentáculo ativo; sem tentáculos, em direção à Lula. A pressão dos ataques aumenta durante a luta. Evite ficar perto da chefe, que tem um ataque de forte empurrão."
+  },
+  {
+    "perguntas": [
+      "bolinha de agua",
+      "bola de agua",
+      "bolas de agua",
+      "tiro teleguiado"
+    ],
+    "resposta": "O Zelador lança uma bola que persegue um dos jogadores por um tempo e outra que se divide em projéteis e deixa poças. Continue se movimentando e evite ficar cercado. Na dupla, os ataques podem ter alvos diferentes. A quantidade de bolas aumenta conforme a luta avança. Use as poças para atrair o Zelador e causar sobrecarga com choque."
+  },
+  {
+    "perguntas": [
+      "folhas",
+      "papeis",
+      "papel voando"
+    ],
+    "resposta": "O Professor.exe dispara folhas na direção dos jogadores. Mude de posição para desviar. Choques podem interrompê-lo temporariamente; para mantê-lo parado, desligue o quadro elétrico da arena. Isso também apaga as luzes."
+  },
+  {
+    "perguntas": [
+      "modo so boss",
+      "modo so chefes",
+      "modo chefes",
+      "boss rush"
+    ],
+    "resposta": "O modo só chefes começa pela Lula e avança automaticamente para Zelador e Professor.exe após a vitória. As saídas da arena ficam bloqueadas nesse modo. Na campanha, a progressão é pelas portas, chaves e energia."
+  },
+  {
+    "perguntas": [
+      "sair da sala",
+      "sair da arena"
+    ],
+    "resposta": "A arena da Lula fica bloqueada durante o combate. No modo só chefes, as portas de saída também ficam bloqueadas e a vitória avança para o próximo combate. Para interromper a partida, use o comando de salvar e voltar ao menu; Continuar recupera o estado salvo."
+  },
+  {
+    "perguntas": [
+      "som",
+      "musica",
+      "audio",
+      "silenciar"
+    ],
+    "resposta": "Abra Opções no menu para silenciar música ou efeitos. As duas categorias têm controles separados. Se não ouvir algo, confira essas opções e o volume do computador."
+  },
+  {
+    "perguntas": [
+      "examinar",
+      "curiosidades",
+      "descricao do objeto",
+      "para que serve esse objeto"
+    ],
+    "resposta": "Aproxime-se do objeto e interaja para ler sua descrição. {interagir} As descrições dos equipamentos de enfermagem e de TI apresentam curiosidades. Esses objetos de cenário não são automaticamente itens coletáveis ou consumíveis."
+  },
+  {
+    "perguntas": [
+      "onde esta stella",
+      "onde esta estela"
+    ],
+    "resposta": "Procure Stella na recepção, perto do início da exploração. Converse pessoalmente usando a interação. Ela entrega orientações importantes e o rádio só fica disponível depois da apresentação dela. {interagir}"
+  },
+  {
+    "perguntas": [
+      "recarregar",
+      "recarga"
+    ],
+    "resposta": "Procure pilhas para recuperar a bateria da lanterna e da arma elétrica. Na arena do Zelador e do Professor.exe há uma estação de recarga: aproxime-se e interaja. {interagir} Bateria cheia não precisa de pilhas; bateria não recupera corações."
+  },
+  {
+    "perguntas": [
+      "como vencer o jogo sozinho",
+      "jogar sozinho",
+      "modo solo"
+    ],
+    "resposta": "A demo pode ser jogada sozinho. Use o notebook e o alicate conforme a passagem e, no guindaste, posicione a garra no painel e depois acione o botão de descida. Na dupla, esses papéis podem ser divididos entre os jogadores."
+  },
+  {
+    "perguntas": [
+      "acabou a demo",
+      "fim da demo",
+      "depois do final"
+    ],
+    "resposta": "A conclusão da demo aparece após vencer Zelador e Professor.exe. Na tela final, o botão de interação volta ao menu e encerra a partida concluída. A demo ainda não representa o jogo completo."
+  },
+  {
+    "perguntas": [
+      "pular evita",
+      "pulo protege",
+      "pulo da invulnerabilidade"
+    ],
+    "resposta": "O pulo não deve ser tratado como proteção garantida contra ataques ou buracos. Desvie do alcance dos inimigos e das áreas perigosas."
+  },
+  {
+    "perguntas": [
+      "zumbi",
+      "zumbis"
+    ],
+    "resposta": "Os zumbis detectam o jogador conforme sua movimentação e proximidade. Correr chama mais atenção; rastejar ajuda a se aproximar com cuidado, mas não garante invisibilidade. Use choque para enfrentá-los e UV para afastá-los quando houver bateria."
+  }
+]

@@ -1,0 +1,1 @@
+21 testes Python passaram: base contextual anterior, novas frases da base, recuperação de vida, campanha, comando do jogador 2 e fallback da API rápida. Compilação Python passou. A busca semântica com modelos reais e o jogo exportado não foram reexecutados nesta atualização. Nenhum script Godot foi modificado nesta atualização.

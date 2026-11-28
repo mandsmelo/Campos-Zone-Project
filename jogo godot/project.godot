@@ -11,18 +11,18 @@ config_version=5
 [application]
 
 config/name="Projeto.zumbi"
-run/main_scene="uid://dmv0o383syoaj"
+run/main_scene="res://Fases/cena1.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 AssistenteIA="*res://Scripts/assistente_ia.gd"
-
 Cooperativo="*res://Scripts/cooperativo.gd"
-
-ProgressoJogo="*uid://bnxbwcosb2ulc"
-InventarioJogo="*uid://b5rtf7llqcvra"
+ProgressoJogo="*res://Fases/progresso_jogo.gd"
+InventarioJogo="*res://Scripts/InventarioJogo.gd"
+AudioJogo="*res://Scripts/audio_jogo.gd"
+SessaoJogo="*res://Scripts/sessao_jogo.gd"
 
 [display]
 

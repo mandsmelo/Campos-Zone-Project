@@ -1,0 +1,15 @@
+Execute no terminal, com a Godot disponível no PATH e esta pasta como projeto:
+
+godot --headless --path . --editor --import --quit
+godot --headless --path . --script res://Testes/integracao_audio_save.gd
+godot --headless --path . --script res://Testes/integracao_audio_save.gd -- --ler
+godot --headless --path . --script res://Testes/opcoes_coop.gd
+
+A segunda execução lê o save produzido pela primeira, em um novo processo.
+Os arquivos dos testes ficam em subpastas teste_integracao_audio e teste_opcoes_coop dentro de user://, separados dos saves reais. As preferências de áudio são testadas e restauradas ao valor anterior. A janela de Opções e o P2 são instanciados de verdade; não há controles físicos no executor.
+
+Verificações das correções de áudio, tinta e portas:
+godot --headless --path . --script res://Testes/ajustes_audio_porta.gd
+
+Morte versus Start/Continuar nas arenas:
+godot --headless --path . --script res://Testes/checkpoint_combate.gd

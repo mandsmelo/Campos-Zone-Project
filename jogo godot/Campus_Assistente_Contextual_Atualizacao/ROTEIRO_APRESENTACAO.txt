@@ -1,0 +1,12 @@
+CHECK RÁPIDO
+
+1. Inicie o Python por INICIAR_AJUDA_RAPIDA.bat.
+2. Confirme /health -> guia_contextual online.
+3. Abra o jogo e entre na partida.
+4. F1 -> "O que faço agora?".
+5. Pergunte "Qual botão liga a lanterna?" e confira os comandos reais.
+6. Marque Mostrar dicas e feche a janela.
+7. Ao mudar de fase ou cumprir um objetivo, observe a dica mudar.
+8. Desmarque Mostrar dicas para continuar jogando sem o aviso.
+
+Se quiser demonstrar os modelos de ML, use o servidor completo original em vez do modo rápido e confira /health. As dicas por regras não são um modelo generativo.

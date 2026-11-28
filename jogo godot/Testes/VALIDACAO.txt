@@ -1,0 +1,23 @@
+Godot 4.7.2: 18 verificações de integração aprovadas, incluindo HTTP real para FastAPI em loopback e fallback com servidor indisponível.
+Python: 16 testes unitários aprovados.
+PASSOU: Reconhece cenário 2
+PASSOU: Orienta conversa inicial
+PASSOU: Lê controle real de interação
+PASSOU: Objetivo muda com a chave
+PASSOU: Reconhece fusível recolhido
+PASSOU: Reconhece chave e energia para TI
+PASSOU: Dicas desativadas não exibem painel de perguntas
+PASSOU: Checkbox habilita dica compacta
+PASSOU: Perguntas abrem janela e pausam a partida
+PASSOU: Dica não fica por cima da janela
+PASSOU: Godot consulta API HTTP com estado real
+PASSOU: Fechar devolve controle
+PASSOU: Reconhece quantidade de tentáculos
+PASSOU: Orienta golpe final após tentáculos
+PASSOU: Explica sobrecarga do Zelador
+PASSOU: Atualiza após derrotar Zelador
+PASSOU: Falha de rede é identificada sem inventar resposta
+PASSOU: Troca de cena fecha assistente sem travar o menu
+
+Modelos semânticos/regressão não carregados neste ambiente; teste usa modo rápido.
+Aviso de navegação preexistente na arena da Lula. Controle físico e Web não testados.
