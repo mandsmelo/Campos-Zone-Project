@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cacwtr0ujd387" path="res://Sprite/Cenarios/tileset_campus.png" id="1_6nves"]
 [ext_resource type="PackedScene" uid="uid://b4gba7tk7yfry" path="res://Cenas/player.tscn" id="2_nwv57"]
 [ext_resource type="Texture2D" uid="uid://bi8nddfavgupg" path="res://Sprite/Cenarios/portahack.png" id="2_xiqe5"]
+[ext_resource type="Texture2D" uid="uid://dmqee4efj343t" path="res://Sprite/Objetos/lanternanormal.png" id="3_boxhf"]
 [ext_resource type="Script" uid="uid://dpcs15i04klp7" path="res://Scripts/porta_generica.gd" id="4_66s0m"]
 [ext_resource type="Script" uid="uid://c20sqpfwl7ldj" path="res://Scripts/interface.gd" id="5_j6cpv"]
 [ext_resource type="Texture2D" uid="uid://c0jj7l7l2awu8" path="res://Sprite/Objetos/vida.png" id="6_lv3nr"]
@@ -16,8 +17,13 @@
 [ext_resource type="Texture2D" uid="uid://d0cf1osucwh0y" path="res://Sprite/Objetos/CAIXADEDIAGOLO.png" id="14_qfsiy"]
 [ext_resource type="Script" uid="uid://cu6udj1jl8k3d" path="res://Scripts/desafio_notebook.gd" id="15_66s0m"]
 [ext_resource type="Script" uid="uid://djc3dos384yh7" path="res://Scripts/chegada_sala.gd" id="16_j6cpv"]
+[ext_resource type="AudioStream" uid="uid://dyelyfn8uuo5k" path="res://Audio/Efeitos/alarme.wav" id="16_p07n2"]
+[ext_resource type="AudioStream" uid="uid://dbub1hr06350m" path="res://Audio/Kenney/switch_001.wav" id="17_boxhf"]
 [ext_resource type="Script" uid="uid://dhc6p1i16acxy" path="res://Scripts/lanterna_coletavel.gd" id="17_o0kx2"]
 [ext_resource type="Texture2D" uid="uid://dpcyco7svmaum" path="res://Sprite/Objetos/lanterna.png" id="18_8yci8"]
+[ext_resource type="AudioStream" uid="uid://djj2sy1shgxnt" path="res://Audio/Kenney/close_001.wav" id="18_qfsiy"]
+[ext_resource type="AudioStream" uid="uid://1yragxonan2n" path="res://Audio/Kenney/error_001.wav" id="19_mgotq"]
+[ext_resource type="Texture2D" uid="uid://dr65ne5dq5yh6" path="res://Audio/Kenney/tela.png" id="20_5d5vl"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_w7702"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -1257,13 +1263,16 @@ format = 2
 layer_0/z_index = -1
 layer_0/tile_data = PackedInt32Array(196579, 131072, 3, 65507, 131072, 3, -29, 131072, 3, 327675, 196608, 3, 393211, 196608, 3, 458747, 196608, 3, 524283, 196608, 3, 589819, 196608, 3, 655355, 196608, 3, 720891, 196608, 3, 786427, 196608, 3, 851963, 196608, 3, 917499, 196608, 3, 917498, 196608, 3, 917497, 196608, 3, 917496, 196608, 3, 917495, 196608, 3, 917494, 589824, 2, 196600, 262144, 3, -28, 262144, 3, 65508, 262144, 3, 131044, 262144, 2, 196580, 262144, 3, 196581, 262144, 3, 131045, 262144, 2, 65509, 262144, 3, -27, 262144, 3, -26, 262144, 3, 65510, 262144, 3, 131046, 262144, 2, 196582, 262144, 3, 196583, 262144, 3, 131047, 262144, 2, 65511, 262144, 3, -24, 262144, 3, -23, 262144, 3, 65513, 262144, 3, 65512, 262144, 3, 131048, 262144, 2, 196584, 262144, 3, 196585, 262144, 3, 131049, 262144, 2, 131050, 262144, 2, 65514, 262144, 3, -22, 262144, 3, -21, 262144, 3, 65515, 262144, 3, 131051, 327680, 2, 196587, 262144, 3, 196586, 262144, 3, 196588, 262144, 3, 131052, 327680, 2, 65516, 262144, 3, -20, 262144, 3, -19, 262144, 3, 65517, 262144, 3, 131053, 327680, 2, 196589, 262144, 3, 196590, 262144, 3, 131054, 327680, 2, 65518, 262144, 3, -18, 262144, 3, -17, 262144, 3, -16, 262144, 3, 65520, 262144, 3, 65519, 262144, 3, 131055, 327680, 2, 196591, 262144, 3, 196592, 262144, 3, 131056, 393216, 2, 131057, 393216, 2, 65521, 262144, 3, -15, 262144, 3, -14, 262144, 3, 65522, 262144, 3, 131058, 393216, 2, 196594, 524288, 8, 196593, 262144, 3, 196595, 589824, 8, 131059, 393216, 2, 65523, 262144, 3, -13, 262144, 3, 65524, 262144, 3, 131060, 393216, 2, 196596, 655360, 8, 196597, 262144, 3, 131061, 393216, 2, 131062, 262144, 3, 196598, 262144, 3, 262134, 131072, 3, 327670, 131072, 3, 393206, 131072, 3, 458742, 131072, 3, 851958, 131072, 3, 786422, 131072, 3, 720886, 131072, 3, 655350, 131072, 3, 589814, 131072, 3, 524278, 131072, 3, 524279, 262144, 3, 458743, 262144, 3, 393207, 262144, 3, 327671, 262144, 3, 262135, 262144, 3, 196599, 262144, 3, 262136, 262144, 3, 327672, 262144, 3, 393208, 262144, 3, 458744, 262144, 3, 524280, 262144, 3, 589816, 262144, 3, 589815, 262144, 3, 655351, 262144, 3, 720887, 262144, 3, 786423, 262144, 3, 851959, 262144, 3, 851960, 262144, 3, 786424, 262144, 3, 720888, 262144, 3, 655352, 262144, 3, 655353, 262144, 3, 589817, 262144, 3, 524281, 262144, 3, 458745, 262144, 3, 393209, 262144, 3, 327673, 262144, 3, 262137, 262144, 3, 262138, 262144, 3, 327674, 262144, 3, 393210, 262144, 3, 458746, 262144, 3, 524282, 262144, 3, 589818, 262144, 3, 655354, 262144, 3, 720890, 262144, 3, 720889, 262144, 3, 786425, 262144, 3, 851961, 262144, 3, 851962, 262144, 3, 786426, 262144, 3, -196613, 262144, 3, -131077, 262144, 3, -65541, 262144, 3, -5, 262144, 3, 65530, 262144, 3, 131066, 262144, 3, 196602, 262144, 3, 262139, 262144, 3, 196603, 262144, 3, 131067, 262144, 3, 65531, 262144, 3, -8, 262144, 3, -65544, 262144, 3, -131080, 262144, 3, -196616, 262144, 3, -196618, 131072, 3, -12, 262144, 3, -11, 262144, 3, 65525, 262144, 3, 65526, 131072, 3, -10, 131072, 3, -65546, 131072, 3, -131082, 131072, 3, -131081, 262144, 3, -196617, 262144, 3, -65545, 262144, 3, -9, 262144, 3, 65527, 262144, 3, 131063, 262144, 3, 131064, 262144, 3, 65528, 262144, 3, 65529, 262144, 3, -7, 262144, 3, -65543, 262144, 3, -131079, 262144, 3, -196615, 262144, 3, -196614, 262144, 3, -131078, 262144, 3, -65542, 262144, 3, -6, 262144, 3, 131065, 262144, 3, 196601, 262144, 3, 262133, 65536, 3, 131043, 196608, 2, -262149, 262144, 3, -262150, 262144, 3, -262151, 262144, 3, -262152, 262144, 3, -262153, 262144, 3, -262154, 131072, 3, -327685, 196608, 3, -393221, 196608, 3, -458757, 196608, 3, -524293, 327680, 2, -589829, 589824, 5, -655365, 196608, 1, -655366, 131072, 5, -655367, 262144, 8, -655368, 327680, 8, -655369, 196608, 1, -655370, 196608, 1, -589830, 0, 6, -589831, 458752, 7, -589832, 524288, 7, -589833, 655360, 5, -589834, 524288, 1, -524294, 196608, 8, -524295, 589824, 7, -524296, 655360, 7, -524297, 0, 8, -524298, 196608, 2, -458762, 131072, 3, -393226, 131072, 3, -327690, 131072, 3, -327686, 262144, 3, -327687, 262144, 3, -327688, 262144, 3, -327689, 262144, 3, -458761, 262144, 3, -458760, 458752, 6, -458759, 524288, 6, -458758, 262144, 3, -393222, 262144, 3, -393223, 262144, 3, -393224, 262144, 3, -393225, 262144, 3)
 
-[node name="Player" parent="." unique_id=304076268 instance=ExtResource("2_nwv57")]
+[node name="Player" parent="." unique_id=304076268 node_paths=PackedStringArray("indicador_stamina") instance=ExtResource("2_nwv57")]
 z_index = 1
 position = Vector2(438, 607)
+indicador_stamina = NodePath("../Interface/Hub/Margem/Barras/IndicadorStamina/AnimatedSprite2D")
 
 [node name="Lanterna" parent="Player" index="4" unique_id=1163694916]
 intervalo_clarao = 6.0
 duracao_clarao = 0.25
+imagem_lanterna_normal = ExtResource("3_boxhf")
+imagem_lanterna_uv = ExtResource("18_8yci8")
 
 [node name="portahack" type="Node" parent="." unique_id=2010272463]
 
@@ -1296,9 +1305,6 @@ shape = SubResource("RectangleShape2D_otjec")
 script = ExtResource("5_j6cpv")
 player = NodePath("../Player")
 coracao_modelo = NodePath("Hub/Margem/Barras/Vida/CoracaoModelo/AnimatedSprite2D")
-animacao_cheio = &"Normal"
-animacao_vazio = &"semvida"
-espacamento = 40.0
 
 [node name="Hub" type="Control" parent="Interface" unique_id=173939575]
 layout_mode = 3
@@ -1397,6 +1403,11 @@ position = Vector2(437, 612)
 
 [node name="DesafioNotebook" type="CanvasLayer" parent="." unique_id=416326038]
 script = ExtResource("15_66s0m")
+som_hacker = ExtResource("16_p07n2")
+som_tecla = ExtResource("17_boxhf")
+som_acerto = ExtResource("18_qfsiy")
+som_falha = ExtResource("19_mgotq")
+imagem_notebook = ExtResource("20_5d5vl")
 
 [node name="saidaseguranca" type="Marker2D" parent="." unique_id=1108742398]
 position = Vector2(90, 432)

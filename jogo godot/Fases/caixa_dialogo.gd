@@ -1,5 +1,11 @@
 extends Control
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_dialogo: AudioStream
+@export var som_letra: AudioStream
+@export var som_avancar: AudioStream
+@export var som_fim_dialogo: AudioStream
+
 signal dialogo_finalizado
 
 @export_group("Referências")
@@ -26,9 +32,11 @@ var caracteres_exibidos: float = 0.0
 
 var falas: Array[Dictionary] = []
 var fisica_player_anterior: bool = false
+var estados_movimento: Dictionary = {}
 
 
 func _ready() -> void:
+	add_to_group("caixas_dialogo")
 	hide()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -140,23 +148,26 @@ func iniciar_dialogo(novas_falas: Array[Dictionary]) -> void:
 
 	falas = novas_falas.duplicate(true)
 	indice_fala = 0
+	AudioJogo.tocar(&"dialogo", som_dialogo)
 	ativo = true
 
-	# Bloqueia o movimento normal durante a conversa.
-	if is_instance_valid(player):
-		fisica_player_anterior = player.is_physics_processing()
-
-		player.set_physics_process(false)
-		player.velocity = Vector2.ZERO
-
-		if player.has_method("animacao_parado"):
-			player.call("animacao_parado")
+	estados_movimento.clear()
+	var jogadores: Array[CharacterBody2D] = Cooperativo.jogadores()
+	if is_instance_valid(player) and not jogadores.has(player):
+		jogadores.append(player)
+	for jogador in jogadores:
+		estados_movimento[jogador] = jogador.is_physics_processing()
+		jogador.set_physics_process(false)
+		jogador.velocity = Vector2.ZERO
+		if jogador.has_method("animacao_parado"):
+			jogador.call("animacao_parado")
 
 	show()
 	exibir_fala()
 
 
 func exibir_fala() -> void:
+	if indice_fala > 0: AudioJogo.tocar(&"avancar", som_avancar)
 	var fala: Dictionary = falas[indice_fala]
 
 	nome_label.text = str(fala.get("nome", ""))
@@ -181,6 +192,8 @@ func _process(delta: float) -> void:
 		float(total)
 	)
 
+	if int(caracteres_exibidos) > texto_label.visible_characters:
+		AudioJogo.tocar(&"letra", som_letra)
 	texto_label.visible_characters = int(caracteres_exibidos)
 
 
@@ -214,11 +227,14 @@ func _input(event: InputEvent) -> void:
 
 
 func finalizar_dialogo() -> void:
+	AudioJogo.tocar(&"fim_dialogo", som_fim_dialogo)
 	ativo = false
 	hide()
 
-	if is_instance_valid(player):
-		player.velocity = Vector2.ZERO
-		player.set_physics_process(fisica_player_anterior)
-
+	for jogador in estados_movimento:
+		if is_instance_valid(jogador) and jogador.get("morto") != true:
+			jogador.velocity = Vector2.ZERO
+			jogador.set_physics_process(bool(estados_movimento[jogador]))
+	estados_movimento.clear()
+	Cooperativo.bloqueio_interacao_ate = Time.get_ticks_msec() + 200
 	dialogo_finalizado.emit()

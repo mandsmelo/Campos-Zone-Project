@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dganvh7g6p4ym"]
+
+[ext_resource type="Texture2D" uid="uid://bj7aqdnrxxi7b" path="res://Sprite/guindaste.png" id="1_h0cvp"]
+[ext_resource type="Script" uid="uid://c1cc5sfu7ffev" path="res://Scripts/Guindaste.gd" id="1_lpsmk"]
+[ext_resource type="Texture2D" uid="uid://b3lj006atkphj" path="res://Fases/zombra.png" id="1_y33ww"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y33ww"]
+atlas = ExtResource("1_h0cvp")
+region = Rect2(63, 0, 63, 142)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpsmk"]
+atlas = ExtResource("1_h0cvp")
+region = Rect2(126, 0, 63, 142)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgpe5"]
+atlas = ExtResource("1_h0cvp")
+region = Rect2(189, 0, 63, 142)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbtb4"]
+atlas = ExtResource("1_h0cvp")
+region = Rect2(0, 0, 63, 142)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_otjec"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y33ww")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpsmk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgpe5")
+}],
+"loop": 0,
+"name": &"ataque",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbtb4")
+}],
+"loop": 0,
+"name": &"parado",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ddicg"]
+radius = 18.681541
+
+[node name="guindaste" type="Node2D" unique_id=2081347122]
+position = Vector2(13, 19)
+script = ExtResource("1_lpsmk")
+
+[node name="Sombra" type="Sprite2D" parent="." unique_id=387226700]
+position = Vector2(98, 31)
+texture = ExtResource("1_y33ww")
+
+[node name="Visual" type="Node2D" parent="." unique_id=350858378]
+position = Vector2(98, 25)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=182754749]
+sprite_frames = SubResource("SpriteFrames_otjec")
+animation = &"ataque"
+autoplay = "parado"
+
+[node name="AreaImpacto" type="Area2D" parent="." unique_id=1789809234]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaImpacto" unique_id=36911530]
+position = Vector2(98, 95)
+shape = SubResource("CircleShape2D_ddicg")
+
+[node name="PontoRetorno" type="Marker2D" parent="." unique_id=388345900]
+position = Vector2(98, 97)

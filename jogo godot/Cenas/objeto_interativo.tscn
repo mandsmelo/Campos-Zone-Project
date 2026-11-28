@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://1svychdkmv6g"]
+
+[ext_resource type="Texture2D" uid="uid://bfqhejic5jyhs" path="res://Sprite/acessorios.png" id="1_3y13b"]
+[ext_resource type="Script" uid="uid://byy2sxeyswhg3" path="res://Cenas/objeto_interativo.gd" id="1_fwf3u"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ddicg"]
+radius = 21.095022
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ddicg"]
+size = Vector2(17, 21)
+
+[node name="Node2D" type="Node2D" unique_id=1888758171]
+script = ExtResource("1_fwf3u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1240465144]
+texture_filter = 1
+texture = ExtResource("1_3y13b")
+hframes = 8
+vframes = 8
+
+[node name="Interacao" type="Area2D" parent="Sprite2D" unique_id=1459129002]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Interacao" unique_id=40553246]
+shape = SubResource("CircleShape2D_ddicg")
+
+[node name="Marker2D" type="Marker2D" parent="Sprite2D" unique_id=1040816397]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1289373771]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=532192646]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_ddicg")

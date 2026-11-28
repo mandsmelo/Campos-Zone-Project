@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwv2hl8m5olsd" path="res://Scripts/ControleMenu.gd" id="1_sa0uv"]
 [ext_resource type="Texture2D" uid="uid://cnunuv7ovpcif" path="res://Sprite/Objetos/menu.png" id="2_3w8de"]
+[ext_resource type="Texture2D" uid="uid://bylpdtvwl4jvy" path="res://Sprite/menuop.png" id="3_jp2ny"]
 [ext_resource type="Texture2D" uid="uid://cbke77nymtlyp" path="res://Sprite/Cenarios/CENARIO 1.png" id="3_sfr8a"]
 [ext_resource type="PackedScene" uid="uid://b4gba7tk7yfry" path="res://Cenas/player.tscn" id="4_vc7ku"]
 [ext_resource type="PackedScene" uid="uid://brpryedvhl8qe" path="res://Fases/conffase.tscn" id="5_nw4rc"]
@@ -45,6 +46,70 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_t4u44")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pb8n8"]
+atlas = ExtResource("3_jp2ny")
+region = Rect2(512, 0, 128, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nb7w"]
+atlas = ExtResource("3_jp2ny")
+region = Rect2(640, 0, 128, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjxip"]
+atlas = ExtResource("3_jp2ny")
+region = Rect2(768, 0, 128, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sp1m4"]
+atlas = ExtResource("3_jp2ny")
+region = Rect2(896, 0, 128, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogehw"]
+atlas = ExtResource("3_jp2ny")
+region = Rect2(1024, 0, 128, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b0ij"]
+atlas = ExtResource("3_jp2ny")
+region = Rect2(1152, 0, 128, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l20t6"]
+atlas = ExtResource("3_jp2ny")
+region = Rect2(1280, 0, 128, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4tbc"]
+atlas = ExtResource("3_jp2ny")
+region = Rect2(1408, 0, 128, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_otjec"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pb8n8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nb7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjxip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sp1m4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogehw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3b0ij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l20t6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4tbc")
 }],
 "loop": 1,
 "name": &"default",
@@ -259,11 +324,28 @@ sources/1 = SubResource("TileSetAtlasSource_j7yu6")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ddicg"]
 size = Vector2(47, 45)
 
-[node name="Node2D" type="Node2D" unique_id=765424039 node_paths=PackedStringArray("player", "interface_menu", "sprite_menu")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_otjec"]
+size = Vector2(205.5, 292.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nw4rc"]
+size = Vector2(238.75, 206.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pb8n8"]
+size = Vector2(736, 19.125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jp2ny"]
+size = Vector2(255, 19.125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nb7w"]
+size = Vector2(43, 296)
+
+[node name="Node2D" type="Node2D" unique_id=765424039 node_paths=PackedStringArray("player", "interface_menu", "sprite_menu", "interface_opcoes", "sprite_opcoes")]
 script = ExtResource("1_sa0uv")
 player = NodePath("Player")
 interface_menu = NodePath("InterfaceMenu")
 sprite_menu = NodePath("InterfaceMenu/MenuAnimado")
+interface_opcoes = NodePath("interfaceopcao")
+sprite_opcoes = NodePath("interfaceopcao/AnimatedSprite2D")
 
 [node name="InterfaceMenu" type="CanvasLayer" parent="." unique_id=2012818130]
 layer = 10
@@ -273,6 +355,16 @@ texture_filter = 1
 position = Vector2(477, 308)
 scale = Vector2(7.0972223, 7.0972223)
 sprite_frames = SubResource("SpriteFrames_ddicg")
+
+[node name="interfaceopcao" type="CanvasLayer" parent="." unique_id=205971509]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="interfaceopcao" unique_id=1606398371]
+texture_filter = 1
+position = Vector2(415.6667, 271.75)
+scale = Vector2(6.173611, 6.173611)
+sprite_frames = SubResource("SpriteFrames_otjec")
+frame = 3
+frame_progress = 0.58571225
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1599790436]
 texture_filter = 1
@@ -300,3 +392,29 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EntradaCena2" unique_id=795418952]
 position = Vector2(13.5, -12.5)
 shape = SubResource("RectangleShape2D_ddicg")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1943074772]
+position = Vector2(103.25, 145.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1836135243]
+shape = SubResource("RectangleShape2D_otjec")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1358219452]
+position = Vector2(463.125, -43.625)
+shape = SubResource("RectangleShape2D_nw4rc")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=970658573]
+position = Vector2(238.75, 340.25)
+shape = SubResource("RectangleShape2D_pb8n8")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=364727162]
+position = Vector2(222.75, 37.25)
+shape = SubResource("RectangleShape2D_jp2ny")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1774989259]
+position = Vector2(604.25, 196.25)
+shape = SubResource("RectangleShape2D_7nb7w")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=1200766593]
+position = Vector2(-119.25, 212.25)
+shape = SubResource("RectangleShape2D_7nb7w")

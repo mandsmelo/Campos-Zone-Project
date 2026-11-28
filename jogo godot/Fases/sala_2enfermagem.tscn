@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://c8uffr1814uq4" path="res://Scripts/alicate.gd" id="21_nyhdc"]
 [ext_resource type="Texture2D" uid="uid://d2108hnmli27e" path="res://Sprite/Objetos/nootbook.png" id="22_m38g1"]
 [ext_resource type="Script" uid="uid://vefxvuh2uf62" path="res://Scripts/porta_passagem.gd" id="23_nyhdc"]
+[ext_resource type="PackedScene" uid="uid://1svychdkmv6g" path="res://Cenas/objeto_interativo.tscn" id="24_m38g1"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_w7702"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -1201,7 +1202,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_uxj54")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ddicg"]
-size = Vector2(46.5, 199)
+size = Vector2(46.5, 193)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7bx0y"]
 size = Vector2(32, 38)
@@ -1352,6 +1353,9 @@ size = Vector2(22, 36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f4g2i"]
 size = Vector2(33, 12)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fwf3u"]
+size = Vector2(21, 9)
+
 [node name="SALA2ENFERMAGEM" type="Node2D" unique_id=1752608859]
 
 [node name="Mapa" type="CanvasGroup" parent="." unique_id=336919643]
@@ -1382,9 +1386,6 @@ layer_0/tile_data = PackedInt32Array(-196637, 196608, 2, 917475, 131072, 3, 8519
 script = ExtResource("2_usexr")
 player = NodePath("../Player")
 coracao_modelo = NodePath("Hub/Margem/Barras/Vida/CoracaoModelo/AnimatedSprite2D")
-animacao_cheio = &"Normal"
-animacao_vazio = &"semvida"
-espacamento = 40.0
 
 [node name="Hub" type="Control" parent="Interface" unique_id=465554211]
 layout_mode = 3
@@ -1448,7 +1449,7 @@ collision_layer = 128
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="objetosdeco/Area2D" unique_id=1081192569]
-position = Vector2(311.75, 339.5)
+position = Vector2(311.75, 342.5)
 shape = SubResource("RectangleShape2D_ddicg")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="objetosdeco/Area2D" unique_id=228987629]
@@ -1620,4 +1621,200 @@ nome_entrada_destino = &"EntradaDaEnfermagem2"
 position = Vector2(0.5, 6)
 shape = SubResource("RectangleShape2D_f4g2i")
 
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=863892980]
+position = Vector2(256, 229)
+
+[node name="Node2D2" parent="CanvasGroup" unique_id=1888758171 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(3, -3)
+nome_objeto = "Lixeira"
+descricao = "Não há nada nessa lixeira."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D2/Sprite2D/Interacao" parent_id_path=PackedInt32Array(1888758171, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="Node2D3" parent="CanvasGroup" unique_id=129511341 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(-137, 199)
+descricao = "	Não há nada nessa caixa."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+caixa_empurravel = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D3" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D3/Sprite2D/Interacao" parent_id_path=PackedInt32Array(129511341, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D3/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(129511341, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_fwf3u")
+
+[node name="Node2D4" parent="CanvasGroup" unique_id=2042803455 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(-182, 175)
+descricao = "	Não há nada nessa caixa."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+caixa_empurravel = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D4" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D4/Sprite2D/Interacao" parent_id_path=PackedInt32Array(2042803455, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D4/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(2042803455, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_fwf3u")
+
+[node name="Node2D5" parent="CanvasGroup" unique_id=695022620 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(-139, 265)
+descricao = "	Não há nada nessa caixa."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+caixa_empurravel = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D5" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D5/Sprite2D/Interacao" parent_id_path=PackedInt32Array(695022620, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D5/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(695022620, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_fwf3u")
+
+[node name="Node2D6" parent="CanvasGroup" unique_id=569974903 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(-189, 263)
+descricao = "	Não há nada nessa caixa."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+caixa_empurravel = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D6" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D6/Sprite2D/Interacao" parent_id_path=PackedInt32Array(569974903, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D6/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(569974903, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_fwf3u")
+
+[node name="Node2D7" parent="CanvasGroup" unique_id=1167969497 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(44, 195)
+nome_objeto = "Estetoscópio"
+descricao = "Um estetoscópio! Ele permite escutar sons do corpo, como os batimentos do coração e a respiração."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D7" index="0" unique_id=1240465144]
+frame = 3
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D7/Sprite2D/Interacao" parent_id_path=PackedInt32Array(1167969497, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D7/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(1167969497, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_fwf3u")
+
+[node name="Node2D8" parent="CanvasGroup" unique_id=117925639 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(143, 78)
+descricao = "	Não há nada nessa caixa."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+caixa_empurravel = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D8" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D8/Sprite2D/Interacao" parent_id_path=PackedInt32Array(117925639, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D8/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(117925639, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_fwf3u")
+
+[node name="Node2D9" parent="CanvasGroup" unique_id=36010315 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(48, 2)
+descricao = "	Não há nada nessa caixa."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+caixa_empurravel = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D9" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D9/Sprite2D/Interacao" parent_id_path=PackedInt32Array(36010315, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D9/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(36010315, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_fwf3u")
+
+[node name="Node2D10" parent="CanvasGroup" unique_id=1557939317 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(-174, 91)
+descricao = "	Não há nada nessa caixa."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+caixa_empurravel = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D10" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D10/Sprite2D/Interacao" parent_id_path=PackedInt32Array(1557939317, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D10/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(1557939317, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_fwf3u")
+
+[node name="Node2D11" parent="CanvasGroup" unique_id=1776048251 node_paths=PackedStringArray("player", "caixa_dialogo", "area_interacao") instance=ExtResource("24_m38g1")]
+position = Vector2(-107, 124)
+descricao = "	Não há nada nessa caixa."
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+area_interacao = NodePath("Sprite2D/Interacao")
+caixa_empurravel = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D11" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D11/Sprite2D/Interacao" parent_id_path=PackedInt32Array(1776048251, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D11/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(1776048251, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_fwf3u")
+
 [editable path="Player"]
+[editable path="CanvasGroup/Node2D2"]
+[editable path="CanvasGroup/Node2D3"]
+[editable path="CanvasGroup/Node2D4"]
+[editable path="CanvasGroup/Node2D5"]
+[editable path="CanvasGroup/Node2D6"]
+[editable path="CanvasGroup/Node2D7"]
+[editable path="CanvasGroup/Node2D8"]
+[editable path="CanvasGroup/Node2D9"]
+[editable path="CanvasGroup/Node2D10"]
+[editable path="CanvasGroup/Node2D11"]

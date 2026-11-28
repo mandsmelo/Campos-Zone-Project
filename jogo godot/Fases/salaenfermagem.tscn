@@ -14,6 +14,9 @@
 [ext_resource type="Script" uid="uid://djc3dos384yh7" path="res://Scripts/chegada_sala.gd" id="12_ijbuu"]
 [ext_resource type="Script" uid="uid://j33ky7l43gf2" path="res://Scripts/caminhosalas.gd" id="12_tnbes"]
 [ext_resource type="Script" uid="uid://vefxvuh2uf62" path="res://Scripts/porta_passagem.gd" id="14_34qlx"]
+[ext_resource type="Script" uid="uid://qifvd2np8gal" path="res://Fases/caixa_dialogo.gd" id="15_2lt2m"]
+[ext_resource type="Texture2D" uid="uid://d0cf1osucwh0y" path="res://Sprite/Objetos/CAIXADEDIAGOLO.png" id="16_wsnev"]
+[ext_resource type="PackedScene" uid="uid://1svychdkmv6g" path="res://Cenas/objeto_interativo.tscn" id="17_xoku7"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_w7702"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -1212,6 +1215,47 @@ size = Vector2(18, 34)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f4g2i"]
 size = Vector2(30, 11)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7wce"]
+atlas = ExtResource("16_wsnev")
+region = Rect2(0, 0, 320, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qb48"]
+atlas = ExtResource("16_wsnev")
+region = Rect2(320, 0, 320, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2s2u"]
+atlas = ExtResource("16_wsnev")
+region = Rect2(640, 0, 320, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t0wpj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7wce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qb48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2s2u")
+}],
+"loop": 0,
+"name": &"caixa",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eqcmb"]
+size = Vector2(21, 9)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ddicg"]
+radius = 48.913166
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_otjec"]
+radius = 51.310978
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2lt2m"]
+radius = 35.95334
+
 [node name="enfermagem" type="Node2D" unique_id=142945382]
 position = Vector2(505, 294)
 
@@ -1423,9 +1467,6 @@ player = NodePath("../Player")
 script = ExtResource("6_wlbbf")
 player = NodePath("../Player")
 coracao_modelo = NodePath("Hub/Margem/Barras/Vida/CoracaoModelo/AnimatedSprite2D")
-animacao_cheio = &"Normal"
-animacao_vazio = &"semvida"
-espacamento = 40.0
 
 [node name="Hub" type="Control" parent="Interface" unique_id=682782250]
 layout_mode = 3
@@ -1509,3 +1550,225 @@ nome_entrada_destino = &"EntradaDaEnfermagem1"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1104173134]
 position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_f4g2i")
+
+[node name="InterfaceDialogo" type="CanvasLayer" parent="." unique_id=728003920]
+layer = 20
+
+[node name="CaixaDialogo" type="Control" parent="InterfaceDialogo" unique_id=1448055820 node_paths=PackedStringArray("player")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("15_2lt2m")
+player = NodePath("../../Player")
+mostrar_mensagem_inicial = false
+
+[node name="fundo" type="AnimatedSprite2D" parent="InterfaceDialogo/CaixaDialogo" unique_id=41780630]
+sprite_frames = SubResource("SpriteFrames_t0wpj")
+animation = &"caixa"
+
+[node name="Nome" type="Label" parent="InterfaceDialogo/CaixaDialogo" unique_id=1552017099]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Texto" type="RichTextLabel" parent="InterfaceDialogo/CaixaDialogo" unique_id=622677960]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=2098513458]
+position = Vector2(-447, 227.5)
+
+[node name="Node2D5" parent="CanvasGroup" unique_id=1888758171 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("17_xoku7")]
+position = Vector2(341, -15.5)
+descricao = "	Não há nada nessa caixa."
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D5" index="0" unique_id=1240465144]
+frame = 2
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D5/Sprite2D/Interacao" parent_id_path=PackedInt32Array(1888758171, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D5/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(1888758171, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_eqcmb")
+
+[node name="Node2D6" parent="CanvasGroup" unique_id=2130345196 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("17_xoku7")]
+position = Vector2(308, -109.5)
+descricao = "	Não há nada nessa caixa."
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D6" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D6/Sprite2D/Interacao" parent_id_path=PackedInt32Array(2130345196, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D6/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(2130345196, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_eqcmb")
+
+[node name="Node2D7" parent="CanvasGroup" unique_id=980835823 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("17_xoku7")]
+position = Vector2(90, -291.5)
+nome_objeto = "Lixeira"
+descricao = "	Não há nada nessa lixeira."
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D7/Sprite2D/Interacao" parent_id_path=PackedInt32Array(980835823, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D7/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(980835823, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_eqcmb")
+
+[node name="Node2D8" parent="CanvasGroup" unique_id=430225303 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("17_xoku7")]
+position = Vector2(35, -271.5)
+nome_objeto = "Crânio humano"
+descricao = "Um modelo de crânio humano! Você sabia que o crânio de um adulto normalmente possui 22 ossos? São 8 na região que protege o encéfalo e 14 na face."
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D8" index="0" unique_id=1240465144]
+position = Vector2(-5.5, -5.5)
+scale = Vector2(0.65625, 0.65625)
+frame = 17
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D8/Sprite2D/Interacao" parent_id_path=PackedInt32Array(430225303, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D8/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(430225303, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_eqcmb")
+
+[node name="Node2D9" parent="CanvasGroup" unique_id=2079701511 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("17_xoku7")]
+position = Vector2(91, -48.5)
+nome_objeto = "Livro sobre Maria Soldado"
+descricao = "Este livro conta a história de Maria Soldado, uma mulher negra que atuou como enfermeira na Revolução Constitucionalista de 1932 e também participou dos combates. Uma trajetória de coragem que merece ser lembrada!"
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D9" index="0" unique_id=1240465144]
+position = Vector2(-7.0000024, -7.0000024)
+scale = Vector2(0.5624998, 0.5624998)
+frame = 4
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D9/Sprite2D/Interacao" parent_id_path=PackedInt32Array(2079701511, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+shape = SubResource("CircleShape2D_ddicg")
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D9/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(2079701511, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_eqcmb")
+
+[node name="Node2D10" parent="CanvasGroup" unique_id=171489052 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("17_xoku7")]
+position = Vector2(168, -93.5)
+nome_objeto = "Livro sobre Anna Nery"
+descricao = "Este livro apresenta Anna Nery, uma referência da enfermagem brasileira. Ela atuou como voluntária no cuidado aos feridos durante a Guerra do Paraguai."
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D10" index="0" unique_id=1240465144]
+position = Vector2(-8.5, -8.5)
+scale = Vector2(0.46875, 0.46875)
+frame = 16
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D10/Sprite2D/Interacao" parent_id_path=PackedInt32Array(171489052, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+shape = SubResource("CircleShape2D_otjec")
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D10/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(171489052, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_eqcmb")
+
+[node name="Node2D11" parent="CanvasGroup" unique_id=395947250 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("17_xoku7")]
+position = Vector2(32, -97.5)
+nome_objeto = "Tubo de coleta de sangue"
+descricao = "Um tubo de coleta! Ele recebe amostras de sangue que serão analisadas em exames laboratoriais."
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D11" index="0" unique_id=1240465144]
+position = Vector2(-7.0000024, -7.0000024)
+scale = Vector2(0.5624998, 0.5624998)
+frame = 18
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D11/Sprite2D/Interacao" parent_id_path=PackedInt32Array(395947250, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+shape = SubResource("CircleShape2D_2lt2m")
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D11/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(395947250, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_eqcmb")
+
+[node name="Node2D12" parent="CanvasGroup" unique_id=366660308 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("17_xoku7")]
+position = Vector2(44, -98.5)
+nome_objeto = "Remédios"
+descricao = "Dipirona, paracetamol, ibuprofeno, loratadina, omeprazol e simeticona."
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D12" index="0" unique_id=1240465144]
+position = Vector2(-7.0000024, -7.0000024)
+scale = Vector2(0.5624998, 0.5624998)
+frame = 13
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D12/Sprite2D/Interacao" parent_id_path=PackedInt32Array(366660308, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+shape = SubResource("CircleShape2D_2lt2m")
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D12/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(366660308, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_eqcmb")
+
+[node name="Node2D13" parent="CanvasGroup" unique_id=432144979 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("17_xoku7")]
+position = Vector2(40, -106.5)
+nome_objeto = "Álcool para as mãos"
+descricao = "Interessante! Uma preparação alcoólica para higienizar as mãos e reduzir a quantidade de microrganismos."
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../../Player")
+caixa_dialogo = NodePath("../../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="CanvasGroup/Node2D13" index="0" unique_id=1240465144]
+position = Vector2(-7.0000024, -7.0000024)
+scale = Vector2(0.5624998, 0.5624998)
+frame = 6
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D13/Sprite2D/Interacao" parent_id_path=PackedInt32Array(432144979, 1459129002) index="0" unique_id=40553246]
+texture_filter = 1
+shape = SubResource("CircleShape2D_2lt2m")
+
+[node name="CollisionShape2D" parent="CanvasGroup/Node2D13/Sprite2D/StaticBody2D" parent_id_path=PackedInt32Array(432144979, 1289373771) index="0" unique_id=532192646]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_eqcmb")
+
+[editable path="CanvasGroup/Node2D5"]
+[editable path="CanvasGroup/Node2D6"]
+[editable path="CanvasGroup/Node2D7"]
+[editable path="CanvasGroup/Node2D8"]
+[editable path="CanvasGroup/Node2D9"]
+[editable path="CanvasGroup/Node2D10"]
+[editable path="CanvasGroup/Node2D11"]
+[editable path="CanvasGroup/Node2D12"]
+[editable path="CanvasGroup/Node2D13"]

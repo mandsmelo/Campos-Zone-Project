@@ -34,8 +34,6 @@
 [ext_resource type="Script" uid="uid://dcg66tvubla0r" path="res://Scripts/interacoes_apos_explosao.gd" id="28_0dylt"]
 [ext_resource type="Script" uid="uid://djc3dos384yh7" path="res://Scripts/chegada_sala.gd" id="32_fmusu"]
 [ext_resource type="Script" uid="uid://cwkj1ycrb01s6" path="res://Scripts/radio_coordenador.gd" id="33_4i6jh"]
-[ext_resource type="Texture2D" uid="uid://2via8cfqx4pu" path="res://Sprite/Objetos/mesav1.png" id="34_bevam"]
-[ext_resource type="Texture2D" uid="uid://n0c01rmp0uq4" path="res://Sprite/Cenarios/gradedear.png" id="35_c7n70"]
 [ext_resource type="Texture2D" uid="uid://cb2ohfor1jdjj" path="res://Sprite/Cenarios/cadeira.png" id="36_gk4qv"]
 [ext_resource type="Texture2D" uid="uid://cwno2g02xhl7o" path="res://Sprite/Cenarios/vaso.png" id="37_72ue7"]
 [ext_resource type="Texture2D" uid="uid://dgp8qtpt2jm50" path="res://Sprite/Cenarios/estintor.png" id="38_70cl7"]
@@ -47,6 +45,7 @@
 [ext_resource type="Texture2D" uid="uid://djgle8qup200j" path="res://Sprite/Objetos/alicate.png" id="44_tw5cm"]
 [ext_resource type="Texture2D" uid="uid://d2k0ssbdh5etb" path="res://Sprite/Objetos/teser.png" id="45_r1icx"]
 [ext_resource type="Texture2D" uid="uid://bu4kev8oxf70b" path="res://Sprite/Objetos/arma.png" id="46_1m3ir"]
+[ext_resource type="PackedScene" uid="uid://1svychdkmv6g" path="res://Cenas/objeto_interativo.tscn" id="49_1m3ir"]
 [ext_resource type="Texture2D" uid="uid://dru6wxf3sm3pm" path="res://Sprite/Objetos/fusivel.png" id="49_r1icx"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_w7702"]
@@ -2030,64 +2029,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_idvmj"]
-atlas = ExtResource("34_bevam")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0q7s0"]
-atlas = ExtResource("34_bevam")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ptjsw"]
-atlas = ExtResource("34_bevam")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ku47"]
-atlas = ExtResource("34_bevam")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_2mlhb"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_idvmj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0q7s0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ptjsw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8ku47")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iyfd5"]
-atlas = ExtResource("35_c7n70")
-region = Rect2(0, 0, 100, 55)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pdire"]
-atlas = ExtResource("35_c7n70")
-region = Rect2(100, 0, 100, 55)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_gral1"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iyfd5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pdire")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 5.0
-}]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_kj4x4"]
 atlas = ExtResource("36_gk4qv")
 region = Rect2(0, 0, 18, 32)
@@ -2267,9 +2208,6 @@ shape = SubResource("RectangleShape2D_mnet6")
 script = ExtResource("7_s5krq")
 player = NodePath("../Player")
 coracao_modelo = NodePath("Hub/Margem/Barras/Vida/CoracaoModelo/AnimatedSprite2D")
-animacao_cheio = &"Normal"
-animacao_vazio = &"semvida"
-espacamento = 40.0
 
 [node name="Hub" type="Control" parent="Interface" unique_id=1121192300]
 layout_mode = 3
@@ -2332,6 +2270,30 @@ position = Vector2(-26, -97)
 
 [node name="estante2" parent="objetos" unique_id=93249948 instance=ExtResource("11_u4euy")]
 position = Vector2(-439, -75)
+
+[node name="estante3" parent="objetos" unique_id=1930676450 instance=ExtResource("11_u4euy")]
+position = Vector2(213, -203)
+
+[node name="estante4" parent="objetos" unique_id=1202954897 instance=ExtResource("11_u4euy")]
+position = Vector2(245, -203)
+
+[node name="estante5" parent="objetos" unique_id=735630353 instance=ExtResource("11_u4euy")]
+position = Vector2(277, -203)
+
+[node name="estante6" parent="objetos" unique_id=978659642 instance=ExtResource("11_u4euy")]
+position = Vector2(309, -203)
+
+[node name="estante7" parent="objetos" unique_id=176728284 instance=ExtResource("11_u4euy")]
+position = Vector2(341, -203)
+
+[node name="estante8" parent="objetos" unique_id=326683979 instance=ExtResource("11_u4euy")]
+position = Vector2(373, -203)
+
+[node name="estante9" parent="objetos" unique_id=999433831 instance=ExtResource("11_u4euy")]
+position = Vector2(405, -203)
+
+[node name="estante10" parent="objetos" unique_id=1722334766 instance=ExtResource("11_u4euy")]
+position = Vector2(437, -203)
 
 [node name="quadroeletrico" type="Sprite2D" parent="objetos" unique_id=260329534]
 z_index = -1
@@ -2418,7 +2380,9 @@ polygon = PackedVector2Array(-2, -9, -9, -7, -14, -4, -21, -2, -23, 2, -21, 4, -
 position = Vector2(1, 4.5)
 shape = SubResource("RectangleShape2D_k2app")
 
-[node name="CORDENADOR" type="CharacterBody2D" parent="." unique_id=1594569784]
+[node name="CORDENADOR" type="CharacterBody2D" parent="." unique_id=1594569784 groups=["profundidade_ignorar"]]
+z_index = 1000
+z_as_relative = false
 texture_filter = 1
 position = Vector2(-215, 163)
 metadata/_edit_group_ = true
@@ -2505,7 +2469,9 @@ pontos_ate_radio = [NodePath("Marker2D")]
 [node name="Marker2D" type="Marker2D" parent="EntregaRadioode" unique_id=1690788286]
 position = Vector2(273, 444)
 
-[node name="radio" type="Sprite2D" parent="." unique_id=1432778227]
+[node name="radio" type="Sprite2D" parent="." unique_id=1432778227 groups=["profundidade_ignorar"]]
+z_index = 1001
+z_as_relative = false
 texture_filter = 1
 position = Vector2(-233, 150)
 scale = Vector2(0.23, 0.23)
@@ -2535,7 +2501,7 @@ position = Vector2(-82, -71)
 [node name="ChegadaSala" type="Node" parent="CaminhoEstudante" unique_id=186024342 node_paths=PackedStringArray("player", "pontos_entrada")]
 script = ExtResource("32_fmusu")
 player = NodePath("../../Player")
-pontos_entrada = [NodePath("../EntradaDaEnfermagem1")]
+pontos_entrada = [NodePath("../EntradaDaEnfermagem1"), NodePath("../../saidaboss")]
 
 [node name="ExplosaoInicial" type="Node" parent="." unique_id=1032985715 node_paths=PackedStringArray("entrada_estudante", "estudante", "local_seguro", "player", "coordenador_visual", "caixa_dialogo", "radio_prateleira", "laboratorio", "estande", "estande_colisao_inteiro", "estande_colisao_escombros", "lab_colisao_inteiro", "lab_colisao_escombros", "destino_escombros", "objeto_escombros", "destino_player")]
 script = ExtResource("26_oekko")
@@ -2588,7 +2554,7 @@ area_coordenador = NodePath("../objetos/Stande/Area2D")
 [node name="ChegadaSala" type="Node" parent="." unique_id=2110888919 node_paths=PackedStringArray("player", "pontos_entrada")]
 script = ExtResource("32_fmusu")
 player = NodePath("../Player")
-pontos_entrada = [NodePath("../CaminhoEstudante/EntradaDaEnfermagem1"), NodePath("../saidatisaida")]
+pontos_entrada = [NodePath("../CaminhoEstudante/EntradaDaEnfermagem1"), NodePath("../saidatisaida"), NodePath("../saidaboss")]
 
 [node name="RadioCoordenador" type="Node" parent="." unique_id=1022132720 node_paths=PackedStringArray("player", "caixa_dialogo")]
 script = ExtResource("33_4i6jh")
@@ -2597,24 +2563,12 @@ caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1988878060]
 
-[node name="mesa1" type="Sprite2D" parent="CanvasGroup" unique_id=1008858868]
-position = Vector2(197, -58)
-metadata/_edit_group_ = true
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasGroup/mesa1" unique_id=2096301478]
-sprite_frames = SubResource("SpriteFrames_2mlhb")
-
 [node name="mesa2" type="Sprite2D" parent="CanvasGroup" unique_id=2021096209]
 texture_filter = 1
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasGroup/mesa2" unique_id=1739468476]
-texture_filter = 1
-position = Vector2(172, -10)
-sprite_frames = SubResource("SpriteFrames_gral1")
-
 [node name="cadeira" type="Sprite2D" parent="CanvasGroup" unique_id=2097946344]
 texture_filter = 1
-position = Vector2(-409, -33)
+position = Vector2(-376, -72)
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasGroup/cadeira" unique_id=1113808840]
@@ -2638,12 +2592,6 @@ sprite_frames = SubResource("SpriteFrames_skfnh")
 
 [node name="mesa3" type="Sprite2D" parent="CanvasGroup" unique_id=1620416594]
 texture_filter = 1
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasGroup/mesa3" unique_id=970848002]
-texture_filter = 1
-position = Vector2(-396, -26)
-sprite_frames = SubResource("SpriteFrames_gral1")
-autoplay = "default"
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasGroup" unique_id=1018965723]
 
@@ -2701,12 +2649,16 @@ position = Vector2(-15, -206)
 script = ExtResource("41_gk4qv")
 player = NodePath("../Player")
 caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
-id_porta = &"porta_acesso_salas"
+id_porta = &"porta_chefes_ti"
 nome_sala = "acessoassalas"
-chave_necessaria = 4
+chave_necessaria = 9
+revalidar_requisitos_ao_entrar = true
 exigir_energia = true
 quadro_necessario = NodePath("../objetos/quadroeletrico")
-tipo_mensagem_bloqueada = 2
+identificador_quadro = &"corredor_cena_2"
+tipo_mensagem_bloqueada = 3
+caminho_cena_destino = "res://Cenas/final_ti.tscn"
+nome_entrada_destino = &"EntradaDaEnfermagem1"
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="acessoassalas" unique_id=1970960190]
@@ -2724,6 +2676,8 @@ exigir_energia = true
 quadro_necessario = NodePath("../objetos/Quadro")
 identificador_quadro = &"corredor_cena_2"
 tipo_mensagem_bloqueada = 2
+caminho_cena_destino = "uid://5m0fb5wjiuxl"
+nome_entrada_destino = &"entradaboss"
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="acessoasaida" unique_id=420977207]
@@ -2785,6 +2739,9 @@ shape = SubResource("RectangleShape2D_gk4qv")
 [node name="saidatisaida" type="Marker2D" parent="." unique_id=1826472475]
 position = Vector2(479, -167)
 
+[node name="saidaboss" type="Marker2D" parent="." unique_id=2629739]
+position = Vector2(-82, -181)
+
 [node name="InterfaceInventario" type="CanvasLayer" parent="." unique_id=13167018 node_paths=PackedStringArray("player", "caixa_dialogo")]
 script = ExtResource("42_tfhpq")
 player = NodePath("../Player")
@@ -2796,4 +2753,203 @@ imagem_arma_choque = ExtResource("46_1m3ir")
 imagem_fusivel = ExtResource("49_r1icx")
 imagem_lanterna = ExtResource("3_r1icx")
 
+[node name="Node2D" parent="." unique_id=1888758171 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-412, -69)
+nome_objeto = "Lixeira"
+descricao = "Não há nada nessa lixeira."
+area_interacao = NodePath("../Node2D10/Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+
+[node name="Node2D10" parent="." unique_id=290915862 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-367, 133)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D10" index="0" unique_id=1240465144]
+frame = 10
+
+[node name="Node2D12" parent="." unique_id=2087793277 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-379, 143)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D12" index="0" unique_id=1240465144]
+frame = 11
+
+[node name="Node2D18" parent="." unique_id=884376263 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-347, -43)
+nome_objeto = "Roteador"
+descricao = "Um roteador! Ele encaminha dados entre redes. Os modelos com Wi-Fi também permitem conectar dispositivos sem usar cabos."
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D18" index="0" unique_id=1240465144]
+position = Vector2(-8.000005, -8.000005)
+scale = Vector2(0.4999997, 0.4999997)
+frame = 32
+
+[node name="Node2D13" parent="." unique_id=1807096964 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-351, 146)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D13" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D14" parent="." unique_id=211415919 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-341, 163)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D14" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D15" parent="." unique_id=1935267986 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-354, 185)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D15" index="0" unique_id=1240465144]
+frame = 11
+
+[node name="Node2D16" parent="." unique_id=1165265294 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-367, 194)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D16" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D17" parent="." unique_id=516909815 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-333, 176)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D17" index="0" unique_id=1240465144]
+frame = 2
+
+[node name="Node2D11" parent="." unique_id=1612342555 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(-375, 166)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D11" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D19" parent="." unique_id=2014528113 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(210, -71)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D19" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D20" parent="." unique_id=1445185358 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(197, -57)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D20" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D21" parent="." unique_id=391973288 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(209, -45)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D21" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D22" parent="." unique_id=542212303 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(196, -29)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D22" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D23" parent="." unique_id=600920293 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(209, -17)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D23" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D24" parent="." unique_id=935303183 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(195, -5)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D24" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D25" parent="." unique_id=1912680854 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(208, 19)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D25" index="0" unique_id=1240465144]
+frame = 1
+
+[node name="Node2D26" parent="." unique_id=1047643980 node_paths=PackedStringArray("area_interacao", "player", "caixa_dialogo") instance=ExtResource("49_1m3ir")]
+position = Vector2(176, 28)
+area_interacao = NodePath("Sprite2D/Interacao")
+player = NodePath("../Player")
+caixa_dialogo = NodePath("../InterfaceDialogo/CaixaDialogo")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Node2D26" index="0" unique_id=1240465144]
+frame = 1
+
 [editable path="Player"]
+[editable path="Node2D10"]
+[editable path="Node2D12"]
+[editable path="Node2D18"]
+[editable path="Node2D13"]
+[editable path="Node2D14"]
+[editable path="Node2D15"]
+[editable path="Node2D16"]
+[editable path="Node2D17"]
+[editable path="Node2D11"]
+[editable path="Node2D19"]
+[editable path="Node2D20"]
+[editable path="Node2D21"]
+[editable path="Node2D22"]
+[editable path="Node2D23"]
+[editable path="Node2D24"]
+[editable path="Node2D25"]
+[editable path="Node2D26"]

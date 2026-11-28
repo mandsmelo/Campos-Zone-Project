@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://qrj5n3x7vnj2"]
+
+[ext_resource type="Script" uid="uid://c8d4qdb32vrio" path="res://Scripts/porta_chefes_ti.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="Area"]
+size = Vector2(48, 64)
+
+[node name="PortaChefesTI" type="Area2D" unique_id=1396308894]
+collision_layer = 0
+script = ExtResource("1")
+id_porta = &"acesso_ti_apos_lula"
+nome_sala = "Laboratório de TI"
+chave_necessaria = 9
+revalidar_requisitos_ao_entrar = true
+exigir_energia = true
+identificador_quadro = &"corredor_cena_2"
+tipo_mensagem_bloqueada = 3
+caminho_cena_destino = "res://Cenas/final_ti.tscn"
+nome_entrada_destino = &"EntradaDaEnfermagem1"
+mostrar_diagnostico = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=281535493]
+shape = SubResource("Area")
