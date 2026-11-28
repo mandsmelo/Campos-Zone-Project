@@ -57,28 +57,13 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if ocupado:
+	if ocupado or caixa_dialogo.get("ativo") == true:
 		return
-
-	if not is_instance_valid(player):
+	var jogador: CharacterBody2D = Cooperativo.jogador_na_interacao(self, player, event, acao_interagir)
+	if not is_instance_valid(jogador):
 		return
-
-	if caixa_dialogo.get("ativo") == true:
-		return
-
-	if not player.is_physics_processing():
-		return
-
-	if not event.is_action_pressed(acao_interagir):
-		return
-
-	if event.is_echo():
-		return
-
-	if not overlaps_body(player):
-		return
-
 	get_viewport().set_input_as_handled()
+	identificador_jogador = Cooperativo.id_jogador(jogador)
 	interagir()
 
 

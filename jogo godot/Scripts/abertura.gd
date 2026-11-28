@@ -22,6 +22,10 @@ var tempo_travado: float = 0.0
 
 
 func _ready() -> void:
+	if SessaoJogo.carregando and SessaoJogo.ignorar_abertura:
+		etapa = Etapa.FINALIZADO
+		set_physics_process(false)
+		return
 	# A explosão concluída identifica que toda a introdução terminou.
 	if ProgressoJogo.get_meta(&"explosao_cena2_concluida", false) == true:
 		etapa = Etapa.FINALIZADO

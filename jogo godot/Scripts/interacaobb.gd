@@ -1,5 +1,8 @@
 extends Area2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_agua: AudioStream
+
 enum Estado {
 	CHEIO,
 	BEBENDO_PRIMEIRA,
@@ -20,6 +23,7 @@ enum Estado {
 
 var estado: Estado = Estado.CHEIO
 var configurado: bool = false
+var jogador_bebendo: CharacterBody2D
 
 var quadro_atual: int = 0
 var tempo_acumulado: float = 0.0
@@ -84,7 +88,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_instance_valid(player):
 		return
 
-	if not overlaps_body(player):
+	var jogador: CharacterBody2D = Cooperativo.jogador_na_interacao(self, player, event, acao_interagir)
+	if not is_instance_valid(jogador):
 		return
 
 	# Não permite novo uso durante a animação ou sem água.
@@ -92,12 +97,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	# Com a vida cheia, preserva a água.
-	var vida := int(player.get("vida_atual"))
-	var maxima := int(player.get("vida_maxima"))
+	var vida := int(jogador.get("vida_atual"))
+	var maxima := int(jogador.get("vida_maxima"))
 
 	if vida >= maxima:
 		return
 
+	AudioJogo.tocar(&"agua", som_agua)
+	jogador_bebendo = jogador
 	if estado == Estado.CHEIO:
 		estado = Estado.BEBENDO_PRIMEIRA
 		mostrar_quadro(5)
@@ -185,5 +192,5 @@ func mostrar_quadro(indice: int) -> void:
 
 
 func recuperar_um_coracao() -> void:
-	if is_instance_valid(player):
-		player.call("recuperar_vida", 1)
+	if is_instance_valid(jogador_bebendo):
+		jogador_bebendo.call("recuperar_vida", 1)

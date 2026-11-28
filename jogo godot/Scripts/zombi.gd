@@ -1,5 +1,13 @@
 extends CharacterBody2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_zumbi: AudioStream
+@export var som_resmungo: AudioStream
+@export var intervalo_minimo_resmungo: float = 3.0
+@export var intervalo_maximo_resmungo: float = 7.0
+var tempo_resmungo: float = 0.0
+var posicao_anterior_audio: Vector2
+
 @export var player: CharacterBody2D
 @export var velocidade: float = 70.0
 
@@ -87,6 +95,8 @@ var tempo_destravando: float = 0.0
 
 
 func _ready() -> void:
+	posicao_anterior_audio = global_position
+	tempo_resmungo = randf_range(1.0, 4.0)
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 
 	if player == self:
@@ -126,6 +136,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_vocalizar_ao_andar(delta)
 	velocity = Vector2.ZERO
 
 	if morto:
@@ -514,6 +525,7 @@ func caminho_direto_livre() -> bool:
 
 
 func atacar() -> void:
+	AudioJogo.tocar(&"zumbi", som_zumbi)
 	if not is_instance_valid(player):
 		return
 
@@ -592,6 +604,7 @@ func tocar(animacao: StringName) -> void:
 
 
 func morrer() -> void:
+	AudioJogo.tocar(&"zumbi", som_zumbi)
 	if morto:
 		return
 
@@ -627,3 +640,12 @@ func selecionar_alvo_cooperativo() -> void:
 		detectou_player = false
 		tempo_atualizar_caminho = 0.0
 		cancelar_destravamento()
+
+func _vocalizar_ao_andar(delta: float) -> void:
+	var andou: bool = global_position.distance_to(posicao_anterior_audio) > 0.02
+	posicao_anterior_audio = global_position
+	if morto or not SessaoJogo.em_jogo: return
+	tempo_resmungo = maxf(tempo_resmungo - delta, 0.0)
+	if andou and tempo_resmungo <= 0.0:
+		AudioJogo.tocar(&"zumbi_ambiente", som_resmungo, global_position)
+		tempo_resmungo = randf_range(maxf(intervalo_minimo_resmungo, 0.5), maxf(intervalo_maximo_resmungo, maxf(intervalo_minimo_resmungo, 0.5)))

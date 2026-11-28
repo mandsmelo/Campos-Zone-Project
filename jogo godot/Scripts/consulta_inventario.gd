@@ -43,7 +43,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not configurado or consultando:
 		return
 
-	if not event.is_action_pressed(acao_inventario):
+	var jogador: CharacterBody2D = Cooperativo.jogador_do_comando(acao_inventario, player, event)
+	if not is_instance_valid(jogador):
 		return
 
 	if event.is_echo():
@@ -59,16 +60,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if caixa_dialogo.get("ativo") == true:
 		return
 
-	if not player.is_physics_processing():
+	if not jogador.is_physics_processing():
 		return
 
-	if player.get("morto") == true:
+	if jogador.get("morto") == true:
 		return
 
 	get_viewport().set_input_as_handled()
 
 	consultando = true
 
+	identificador_jogador = Cooperativo.id_jogador(jogador)
 	var resumo: String = InventarioJogo.resumo_inventario(
 		identificador_jogador
 	)

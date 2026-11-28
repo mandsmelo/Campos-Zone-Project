@@ -1,5 +1,10 @@
 extends Node2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_lanterna: AudioStream
+@export var som_pilha: AudioStream
+@export var som_coletar: AudioStream
+
 @export_group("Ambiente")
 @export var iniciar_no_escuro: bool = true
 @export var cor_escuridao: Color = Color.BLACK
@@ -66,7 +71,7 @@ func _ready() -> void:
 	criar_ambiente()
 	criar_luz()
 
-	possui_lanterna = ProgressoJogo.possui_lanterna
+	possui_lanterna = tem_lanterna()
 	entrada_configurada = InputMap.has_action(acao_lanterna)
 
 	if not entrada_configurada:
@@ -88,7 +93,7 @@ func _ready() -> void:
 
 func tipo_equipado() -> String:
 	return String(
-		ProgressoJogo.get_meta(&"lanterna_tipo", "normal")
+		ProgressoJogo.get_meta(chave_pessoal("lanterna_tipo"), "normal")
 	)
 
 
@@ -102,6 +107,7 @@ func comando_ativo() -> bool:
 		if (
 			not jogador.is_physics_processing()
 			or jogador.get("morto") == true
+			or jogador.get_meta(&"operando_guindaste", false)
 		):
 			return false
 
@@ -109,6 +115,13 @@ func comando_ativo() -> bool:
 
 
 func _process(delta: float) -> void:
+	if ProgressoJogo.reinicio_em_andamento:
+		definir_lanterna_ligada(false)
+		return
+	if numero_dono() == 2 and is_instance_valid(Cooperativo.principal):
+		var principal_luz: Node = Cooperativo.principal.get_node_or_null("Lanterna")
+		if is_instance_valid(principal_luz):
+			ambiente_escuro = bool(principal_luz.get("ambiente_escuro"))
 	# Recria os efeitos se alguma referência tiver sido removida.
 	if (
 		not is_instance_valid(luz)
@@ -122,7 +135,7 @@ func _process(delta: float) -> void:
 	):
 		return
 
-	possui_lanterna = ProgressoJogo.possui_lanterna
+	possui_lanterna = tem_lanterna()
 
 	if not is_instance_valid(indicador_bateria):
 		tempo_procurar_indicador -= delta
@@ -195,6 +208,8 @@ func _process(delta: float) -> void:
 
 
 func criar_ambiente() -> void:
+	if numero_dono() == 2:
+		return
 	ambiente = CanvasModulate.new()
 	ambiente.name = "Escuridao"
 
@@ -292,10 +307,13 @@ func definir_escuridao(escuro: bool) -> void:
 
 func pegar_lanterna() -> void:
 	possui_lanterna = true
-	ProgressoJogo.possui_lanterna = true
+	ProgressoJogo.set_meta(chave_pessoal("lanterna_posse"), true)
+	if numero_dono() == 1:
+		ProgressoJogo.possui_lanterna = true
 
 
 func definir_lanterna_ligada(ativar: bool) -> void:
+	var antes: bool = ligada
 	ligada = (
 		ativar
 		and possui_lanterna
@@ -306,6 +324,8 @@ func definir_lanterna_ligada(ativar: bool) -> void:
 		)
 	)
 
+	if antes != ligada and SessaoJogo.em_jogo:
+		AudioJogo.tocar(&"lanterna", som_lanterna)
 	if is_instance_valid(luz):
 		luz.enabled = ligada
 
@@ -318,7 +338,7 @@ func definir_lanterna_ligada(ativar: bool) -> void:
 func uv_protegendo() -> bool:
 	# Clarões sem bateria não afastam os zumbis.
 	return (
-		ProgressoJogo.possui_lanterna
+		tem_lanterna()
 		and tipo_equipado() == "uv"
 		and bateria_atual > 0.0
 		and comando_ativo()
@@ -366,6 +386,8 @@ func uv_alcanca(
 
 
 func procurar_indicador_bateria() -> void:
+	if numero_dono() == 2:
+		return
 	if is_instance_valid(indicador_bateria):
 		atualizar_indicador_bateria()
 		return
@@ -381,6 +403,8 @@ func procurar_indicador_bateria() -> void:
 
 
 func atualizar_indicador_bateria() -> void:
+	if numero_dono() == 2:
+		return
 	if (
 		is_instance_valid(indicador_bateria)
 		and indicador_bateria.has_method("definir_bateria")
@@ -404,6 +428,7 @@ func recarregar_bateria(quantidade: float) -> bool:
 	tempo_clarao_restante = 0.0
 	tempo_ate_clarao = maxf(intervalo_clarao, 0.1)
 
+	AudioJogo.tocar(&"pilha", som_pilha)
 	atualizar_indicador_bateria()
 	return true
 
@@ -429,8 +454,14 @@ func trocar_lanterna(
 	):
 		return false
 
+	var outro_numero: int = 2 if numero_dono() == 1 else 1
+	var chave_outro: StringName = &"lanterna_equipada" if outro_numero == 1 else &"lanterna_equipada_jogador_2"
+	var outra: Dictionary = ProgressoJogo.get_meta(chave_outro, {})
+	if String(outra.get("id", "")) == String(id):
+		return false
+
 	var equipada: Dictionary = ProgressoJogo.get_meta(
-		&"lanterna_equipada",
+		chave_pessoal("lanterna_equipada"),
 		{}
 	)
 
@@ -442,7 +473,7 @@ func trocar_lanterna(
 		{}
 	).duplicate(true)
 
-	if ProgressoJogo.possui_lanterna:
+	if tem_lanterna():
 		var tipo_anterior: String = tipo_equipado()
 
 		var id_anterior: String = String(
@@ -512,15 +543,16 @@ func trocar_lanterna(
 	)
 
 	ProgressoJogo.set_meta(
-		&"lanterna_equipada",
+		chave_pessoal("lanterna_equipada"),
 		{
 			"id": String(id),
 			"textura": textura
 		}
 	)
 
-	ProgressoJogo.set_meta(&"lanterna_tipo", tipo)
+	ProgressoJogo.set_meta(chave_pessoal("lanterna_tipo"), tipo)
 
+	AudioJogo.tocar(&"coletar", som_coletar)
 	pegar_lanterna()
 
 	# Mantém a carga atual ao trocar.
@@ -532,6 +564,13 @@ func trocar_lanterna(
 
 
 func restaurar_descartes() -> void:
+	# Só o P1 cria os descartes compartilhados, evitando duplicação.
+	if numero_dono() == 2:
+		if is_instance_valid(Cooperativo.principal):
+			var luz_p1: Node = Cooperativo.principal.get_node_or_null("Lanterna")
+			if is_instance_valid(luz_p1):
+				luz_p1.call_deferred("restaurar_descartes")
+		return
 	var cena: Node = get_tree().current_scene
 	var jogador := get_parent() as CharacterBody2D
 
@@ -585,3 +624,16 @@ func restaurar_descartes() -> void:
 		item.global_position = registro["posicao"]
 
 		descartes_criados[id] = item
+
+
+func numero_dono() -> int:
+	var jogador := get_parent() as CharacterBody2D
+	return int(jogador.get("numero_jogador")) if is_instance_valid(jogador) else 1
+
+func chave_pessoal(base: String) -> StringName:
+	return StringName(base if numero_dono() == 1 else base + "_jogador_2")
+
+func tem_lanterna() -> bool:
+	if numero_dono() == 1:
+		return ProgressoJogo.possui_lanterna
+	return bool(ProgressoJogo.get_meta(chave_pessoal("lanterna_posse"), false))

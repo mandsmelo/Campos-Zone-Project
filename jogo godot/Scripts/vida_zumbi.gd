@@ -1,5 +1,8 @@
 extends Node2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_choque: AudioStream
+
 @export_group("Referências")
 @export var zumbi: CharacterBody2D
 
@@ -110,6 +113,7 @@ func pode_receber_disparo() -> bool:
 
 
 func receber_dano_eletrico(quantidade: float) -> void:
+	AudioJogo.tocar(&"choque", som_choque)
 	if not pode_receber_disparo():
 		return
 

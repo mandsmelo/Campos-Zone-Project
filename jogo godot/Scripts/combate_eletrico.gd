@@ -1,5 +1,9 @@
 extends Node2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_choque: AudioStream
+@export var som_erro: AudioStream
+
 @export_group("Referências")
 @export var player: CharacterBody2D
 @export var lanterna: Node
@@ -26,7 +30,7 @@ extends Node2D
 @export var duracao_raio: float = 0.15
 
 @export_group("Obstáculos")
-# Selecione as camadas físicas das paredes.
+# Marque somente as camadas físicas usadas como obstáculos.
 @export_flags_2d_physics var mascara_obstaculos: int = 1
 
 @export_group("Depuração")
@@ -42,7 +46,8 @@ func _ready() -> void:
 
 	if not is_instance_valid(player):
 		push_error(
-			"CombateEletrico: coloque este nó dentro do player."
+			"CombateEletrico: coloque este nó dentro do player "
+			+ "ou preencha a referência Player."
 		)
 		return
 
@@ -61,10 +66,12 @@ func _ready() -> void:
 
 	if not InputMap.has_action(acao_atirar):
 		push_error(
-			"CombateEletrico: crie a ação 'atirar' no Mapa de Entrada."
+			"CombateEletrico: a ação de atirar não existe "
+			+ "no Mapa de Entrada."
 		)
 		return
 
+	identificador_jogador = Cooperativo.id_jogador(player)
 	configurado = true
 
 
@@ -74,10 +81,7 @@ func diagnosticar(texto: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	tempo_ate_disparo = maxf(
-		tempo_ate_disparo - delta,
-		0.0
-	)
+	tempo_ate_disparo = maxf(tempo_ate_disparo - delta, 0.0)
 
 	if not configurado:
 		return
@@ -85,18 +89,33 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 
-	# Não permite disparar durante diálogos e cutscenes.
+	# Não dispara durante diálogos, cutscenes ou morte.
 	if not player.is_physics_processing():
 		return
 
-	if player.get("morto") == true:
+	if player.get("morto") == true or player.get_meta(&"operando_guindaste", false):
 		return
 
-	if Input.is_action_just_pressed(player.call("acao_local", acao_atirar) if player.has_method("acao_local") else acao_atirar):
+	var acao: StringName = acao_atirar
+
+	# Usa o comando do jogador correto no cooperativo.
+	if player.has_method("acao_local"):
+		acao = StringName(player.call("acao_local", acao_atirar))
+
+	if not InputMap.has_action(acao):
+		return
+
+	if Input.is_action_just_pressed(acao):
 		tentar_disparar()
 
 
 func tentar_disparar() -> void:
+	if not configurado:
+		return
+
+	if not is_instance_valid(player):
+		return
+
 	if tempo_ate_disparo > 0.0:
 		diagnosticar("Aguardando o próximo disparo.")
 		return
@@ -140,11 +159,10 @@ func tentar_disparar() -> void:
 		return
 
 	var custo: float = maxf(consumo, 0.0)
-	var bateria: float = float(
-		lanterna.get("bateria_atual")
-	)
+	var bateria: float = float(lanterna.get("bateria_atual"))
 
 	if bateria < custo:
+		AudioJogo.tocar(&"erro", som_erro)
 		diagnosticar("Bateria insuficiente.")
 		return
 
@@ -155,11 +173,11 @@ func tentar_disparar() -> void:
 
 	if alvos.is_empty():
 		diagnosticar(
-			"Nenhum alvo ao alcance e sem obstáculos."
+			"Nenhum alvo disponível ao alcance e sem obstáculos."
 		)
 		return
 
-	# O custo é por disparo, mesmo quando o taser atinge dois.
+	# O custo é por disparo, mesmo quando atinge dois alvos.
 	lanterna.set(
 		"bateria_atual",
 		maxf(bateria - custo, 0.0)
@@ -168,26 +186,37 @@ func tentar_disparar() -> void:
 	if lanterna.has_method("atualizar_indicador_bateria"):
 		lanterna.call("atualizar_indicador_bateria")
 
+	AudioJogo.tocar(&"choque", som_choque)
 	tempo_ate_disparo = maxf(intervalo, 0.05)
 
 	for alvo in alvos:
-		if not is_instance_valid(alvo):
+		if not alvo_disponivel(alvo):
 			continue
 
-		var corpo := alvo.get("zumbi") as CharacterBody2D
+		var ponto: Node2D = obter_ponto_alvo(alvo)
 
-		if not is_instance_valid(corpo):
+		if not is_instance_valid(ponto):
 			continue
 
 		criar_raio(
 			player.global_position,
-			corpo.global_position
+			ponto.global_position
 		)
 
-		alvo.call(
-			"receber_dano_eletrico",
-			maxf(dano, 0.0)
-		)
+		if alvo.has_method("receber_choque"):
+			# Tentáculo: esconde temporariamente.
+			# Não aplica o dano elétrico dos zumbis.
+			alvo.call("receber_choque")
+
+			diagnosticar(
+				"Choque aplicado em: " + String(alvo.name)
+			)
+		else:
+			# Mantém o comportamento dos zumbis.
+			alvo.call(
+				"receber_dano_eletrico",
+				maxf(dano, 0.0)
+			)
 
 	diagnosticar(
 		"Disparo realizado. Alvos: %s | Bateria: %s"
@@ -196,6 +225,48 @@ func tentar_disparar() -> void:
 			lanterna.get("bateria_atual")
 		]
 	)
+
+
+func alvo_disponivel(alvo: Node2D) -> bool:
+	if not is_instance_valid(alvo):
+		return false
+
+	if alvo.is_queued_for_deletion():
+		return false
+
+	# Tentáculo do script que já montamos.
+	if alvo.has_method("receber_choque"):
+		if alvo.has_method("pode_ser_destruido"):
+			# Essa função retorna true apenas quando
+			# o tentáculo está parado ou atacando.
+			return bool(alvo.call("pode_ser_destruido"))
+
+		# Permite futuramente outros alvos com reação ao choque.
+		if alvo.has_method("pode_receber_disparo"):
+			return bool(alvo.call("pode_receber_disparo"))
+
+		return false
+
+	# Alvos elétricos antigos dos zumbis.
+	if not alvo.has_method("receber_dano_eletrico"):
+		return false
+
+	if not alvo.has_method("pode_receber_disparo"):
+		return false
+
+	return bool(alvo.call("pode_receber_disparo"))
+
+
+func obter_ponto_alvo(alvo: Node2D) -> Node2D:
+	if not is_instance_valid(alvo):
+		return null
+
+	if alvo.has_method("receber_choque"):
+		# O tentáculo é um Node2D, não um CharacterBody2D.
+		return alvo
+
+	# Os alvos dos zumbis guardam a referência ao corpo.
+	return alvo.get("zumbi") as Node2D
 
 
 func obter_alvos(
@@ -207,30 +278,22 @@ func obter_alvos(
 	for no in get_tree().get_nodes_in_group("alvos_eletricos"):
 		var alvo := no as Node2D
 
-		if not is_instance_valid(alvo):
+		if not alvo_disponivel(alvo):
 			continue
 
-		if not alvo.has_method("pode_receber_disparo"):
+		var ponto: Node2D = obter_ponto_alvo(alvo)
+
+		if not is_instance_valid(ponto):
 			continue
 
-		if alvo.call("pode_receber_disparo") != true:
-			continue
-
-		var corpo := alvo.get("zumbi") as CharacterBody2D
-
-		if not is_instance_valid(corpo):
-			continue
-
-		var distancia: float = (
-			player.global_position.distance_to(
-				corpo.global_position
-			)
+		var distancia: float = player.global_position.distance_to(
+			ponto.global_position
 		)
 
 		if distancia > alcance:
 			continue
 
-		if caminho_bloqueado(corpo):
+		if caminho_bloqueado(ponto):
 			continue
 
 		candidatos.append(alvo)
@@ -238,13 +301,13 @@ func obter_alvos(
 	# Os alvos mais próximos têm prioridade.
 	candidatos.sort_custom(
 		func(a: Node2D, b: Node2D) -> bool:
-			var corpo_a := a.get("zumbi") as CharacterBody2D
-			var corpo_b := b.get("zumbi") as CharacterBody2D
+			var ponto_a: Node2D = obter_ponto_alvo(a)
+			var ponto_b: Node2D = obter_ponto_alvo(b)
 
 			return player.global_position.distance_squared_to(
-				corpo_a.global_position
+				ponto_a.global_position
 			) < player.global_position.distance_squared_to(
-				corpo_b.global_position
+				ponto_b.global_position
 			)
 	)
 
@@ -259,20 +322,21 @@ func obter_alvos(
 	return resultado
 
 
-func caminho_bloqueado(
-	corpo: CharacterBody2D
-) -> bool:
+func caminho_bloqueado(ponto: Node2D) -> bool:
 	var consulta := PhysicsRayQueryParameters2D.create(
 		player.global_position,
-		corpo.global_position,
+		ponto.global_position,
 		mascara_obstaculos
 	)
 
-	consulta.exclude = [
-		player.get_rid(),
-		corpo.get_rid()
-	]
+	var excluidos: Array[RID] = [player.get_rid()]
 
+	# Zumbis têm corpo físico; tentáculos podem ser só Node2D.
+	if ponto is CollisionObject2D:
+		var corpo := ponto as CollisionObject2D
+		excluidos.append(corpo.get_rid())
+
+	consulta.exclude = excluidos
 	consulta.collide_with_areas = false
 	consulta.collide_with_bodies = true
 
@@ -285,17 +349,12 @@ func caminho_bloqueado(
 	return not resultado.is_empty()
 
 
-func criar_raio(
-	inicio: Vector2,
-	fim: Vector2
-) -> void:
+func criar_raio(inicio: Vector2, fim: Vector2) -> void:
 	var linha := Line2D.new()
 
 	linha.width = maxf(largura_raio, 0.5)
 	linha.default_color = cor_raio
 	linha.z_index = 20
-
-	# O raio fica no mundo, sem acompanhar o movimento do player.
 	linha.top_level = true
 
 	add_child(linha)
@@ -311,11 +370,7 @@ func criar_raio(
 
 	for indice in range(1, 6):
 		var proporcao: float = float(indice) / 6.0
-
-		var ponto: Vector2 = inicio.lerp(
-			fim,
-			proporcao
-		)
+		var ponto: Vector2 = inicio.lerp(fim, proporcao)
 
 		ponto += lateral * randf_range(-5.0, 5.0)
 		pontos.append(ponto)

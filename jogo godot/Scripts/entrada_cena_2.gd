@@ -1,5 +1,8 @@
 extends Area2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_porta: AudioStream
+
 @export_group("Referências")
 @export var player: CharacterBody2D
 @export var cena_destino: PackedScene
@@ -29,6 +32,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if not SessaoJogo.pode_usar_porta(): return
 	if trocando_cena:
 		return
 
@@ -68,8 +72,12 @@ func _physics_process(_delta: float) -> void:
 
 
 func entrar_na_cena() -> void:
+	if not SessaoJogo.pode_usar_porta():
+		return
+	AudioJogo.tocar(&"porta", som_porta)
 	print("PORTA: abrindo ", cena_destino.resource_path)
 
+	SessaoJogo.registrar_saida()
 	var erro := get_tree().change_scene_to_packed(cena_destino)
 
 	if erro != OK:

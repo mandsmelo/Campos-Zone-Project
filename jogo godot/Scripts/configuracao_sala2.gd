@@ -102,7 +102,7 @@ func preparar_sala() -> void:
 		}
 	]
 
-	if ProgressoJogo.possui_lanterna:
+	if ProgressoJogo.possui_lanterna or ProgressoJogo.get_meta(&"lanterna_posse_jogador_2", false) == true:
 		falas.append({
 			"nome": "",
 			"texto": "Segure o botão da lanterna para iluminar o caminho. Economize a bateria.",

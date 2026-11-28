@@ -1,5 +1,8 @@
 extends Area2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_porta: AudioStream
+
 enum ModoAbertura {
 	NORMAL,
 	ALICATE,
@@ -15,7 +18,9 @@ enum ChaveNecessaria {
 	ACESSO_SAIDA,
 	SEGUNDO_ANDAR,
 	TI,
-	QUADRO_ELETRICO
+	QUADRO_ELETRICO,
+	CHEFE_LULA,
+	PERSONALIZADA
 }
 
 enum MensagemBloqueio {
@@ -48,6 +53,8 @@ enum MensagemBloqueio {
 
 @export_group("Requisito - chave")
 @export var chave_necessaria: ChaveNecessaria = ChaveNecessaria.NENHUMA
+@export var identificador_chave_personalizada: StringName = &"chave_lula"
+@export var revalidar_requisitos_ao_entrar: bool = false
 
 @export_group("Requisito - energia")
 @export var exigir_energia: bool = false
@@ -93,9 +100,19 @@ var aberta: bool = false
 var ocupado: bool = false
 var trocando_cena: bool = false
 var tempo_bloqueio: float = 0.0
+var jogador_interagindo: CharacterBody2D
 
 
 func _ready() -> void:
+	# Facilita usar a cena pronta sem refazer referências em cada sala.
+	var sala: Node = get_parent()
+	while sala != null and not sala.has_node("Player"):
+		sala = sala.get_parent()
+	if sala != null:
+		if not is_instance_valid(player):
+			player = sala.get_node_or_null("Player") as CharacterBody2D
+		if not is_instance_valid(caixa_dialogo):
+			caixa_dialogo = sala.get_node_or_null("InterfaceDialogo/CaixaDialogo")
 	if not validar_configuracao():
 		return
 
@@ -187,68 +204,33 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed(acao_interagir):
+	if not configurado or ocupado or trocando_cena or tempo_bloqueio > 0.0:
 		return
-
-	if event.is_echo():
+	if not is_instance_valid(caixa_dialogo) or caixa_dialogo.get("ativo") == true:
 		return
-
-	diagnosticar(
-		"Botão recebido. Configurada: %s | Ocupada: %s | Aberta: %s"
-		% [configurado, ocupado, aberta]
-	)
-
-	if not configurado:
-		diagnosticar("Configuração incompleta.")
+	var jogador: CharacterBody2D = Cooperativo.jogador_na_interacao(self, player, event, acao_interagir)
+	if not is_instance_valid(jogador):
 		return
-
-	if ocupado or trocando_cena:
-		diagnosticar("Interação ou troca de cena em andamento.")
-		return
-
-	if not is_instance_valid(player):
-		return
-
-	if not is_instance_valid(caixa_dialogo):
-		return
-
-	if caixa_dialogo.get("ativo") == true:
-		diagnosticar("Existe um diálogo aberto.")
-		return
-
-	if not player.is_physics_processing():
-		diagnosticar("O controle do personagem está bloqueado.")
-		return
-
-	if tempo_bloqueio > 0.0:
-		return
-
-	var dentro: bool = (Cooperativo.jogador_na_interacao(self, player) != null)
-
-	diagnosticar(
-		"Player dentro da área: %s" % dentro
-	)
-
-	if not dentro:
-		return
-
 	get_viewport().set_input_as_handled()
-
+	jogador_interagindo = jogador
 	ocupado = true
 	await interagir()
-
 	if not trocando_cena:
 		ocupado = false
-
 	tempo_bloqueio = 0.2
 
 
 func interagir() -> void:
+	if not SessaoJogo.pode_usar_porta():
+		return
 	if bloquear_manualmente:
 		await mostrar_mensagem(obter_mensagem_bloqueada())
 		return
 
 	if aberta:
+		if deve_revalidar() and not liberar_manualmente and not requisitos_atendidos():
+			await mostrar_mensagem(obter_mensagem_bloqueada())
+			return
 		trocando_cena = true
 		call_deferred("entrar")
 		return
@@ -296,7 +278,7 @@ func interagir() -> void:
 				var iniciou: bool = bool(
 					minigame_notebook.call(
 						"iniciar_desafio",
-						player
+						jogador_interagindo
 					)
 				)
 
@@ -344,6 +326,10 @@ func possui_chave_exigida() -> bool:
 
 func obter_identificador_chave() -> StringName:
 	match chave_necessaria:
+		ChaveNecessaria.CHEFE_LULA:
+			return &"chave_lula"
+		ChaveNecessaria.PERSONALIZADA:
+			return identificador_chave_personalizada
 		ChaveNecessaria.ENFERMARIA:
 			return &"possui_chave_enfermaria"
 
@@ -373,31 +359,30 @@ func obter_identificador_chave() -> StringName:
 
 func energia_ligada() -> bool:
 	var identificador: String = String(identificador_quadro)
-
 	if is_instance_valid(quadro_necessario):
-		var valor: Variant = quadro_necessario.get(
-			"identificador_quadro"
-		)
-
+		var quadro: Node = quadro_necessario
+		if quadro.get("identificador_energia") == null and quadro.has_node("Interacao"):
+			quadro = quadro.get_node("Interacao")
+		# O quadro atual usa identificador_energia; os antigos podem usar identificador_quadro.
+		var chave_exata: Variant = quadro.get("identificador_energia")
+		if chave_exata != null and not String(chave_exata).is_empty():
+			return ProgressoJogo.get_meta(StringName(chave_exata), false) == true
+		var valor: Variant = quadro.get("identificador_quadro")
 		if valor != null and not String(valor).is_empty():
 			identificador = String(valor)
-
 	if identificador.is_empty():
-		push_warning(
-			"Porta: selecione o quadro ou preencha seu identificador."
-		)
+		push_warning("Porta: arraste o quadro necessário ou preencha Identificador Quadro.")
 		return false
-
-	var chave: StringName = StringName(
-		"energia_" + identificador
-	)
-
+	var chave: StringName = StringName(identificador if identificador.begins_with("energia_") else "energia_" + identificador)
 	return ProgressoJogo.get_meta(chave, false) == true
+
+func deve_revalidar() -> bool:
+	return revalidar_requisitos_ao_entrar or chave_necessaria in [ChaveNecessaria.CHEFE_LULA, ChaveNecessaria.PERSONALIZADA]
 
 
 func possui_ferramenta(tipo: String) -> bool:
 	return InventarioJogo.possui_ferramenta(
-		identificador_jogador,
+		Cooperativo.id_jogador(jogador_interagindo) if is_instance_valid(jogador_interagindo) else identificador_jogador,
 		tipo
 	)
 
@@ -432,13 +417,15 @@ func obter_mensagem_bloqueada() -> String:
 
 
 func abrir_passagem() -> void:
-	var processava: bool = player.is_physics_processing()
+	AudioJogo.tocar(&"porta", som_porta)
+	var dono: CharacterBody2D = jogador_interagindo if is_instance_valid(jogador_interagindo) else player
+	var processava: bool = dono.is_physics_processing()
 
-	player.velocity = Vector2.ZERO
-	player.set_physics_process(false)
+	dono.velocity = Vector2.ZERO
+	dono.set_physics_process(false)
 
-	if player.has_method("animacao_parado"):
-		player.call("animacao_parado")
+	if dono.has_method("animacao_parado"):
+		dono.call("animacao_parado")
 
 	if is_instance_valid(sprite_porta):
 		sprite_porta.stop()
@@ -457,8 +444,8 @@ func abrir_passagem() -> void:
 	ProgressoJogo.set_meta(chave_abertura(), true)
 	aplicar_visual()
 
-	if is_instance_valid(player):
-		player.set_physics_process(processava)
+	if is_instance_valid(dono):
+		dono.set_physics_process(processava)
 
 	diagnosticar(
 		"Passagem aberta. Interaja novamente para entrar."
@@ -494,6 +481,12 @@ func mostrar_mensagem(texto: String) -> void:
 
 
 func entrar() -> void:
+	if not SessaoJogo.pode_usar_porta():
+		return
+	AudioJogo.tocar(&"porta", som_porta)
+	if bloquear_manualmente or (deve_revalidar() and not liberar_manualmente and not requisitos_atendidos()):
+		cancelar_troca()
+		return
 	diagnosticar(
 		"Tentando trocar de sala. Destino: %s | Entrada: %s"
 		% [caminho_cena_destino, String(nome_entrada_destino)]
@@ -524,7 +517,7 @@ func entrar() -> void:
 		cancelar_troca()
 		return
 
-	ProgressoJogo.salvar_estado_player(player)
+	ProgressoJogo.salvar_todos()
 
 	ProgressoJogo.set_meta(
 		&"chegada_pendente",
@@ -534,6 +527,7 @@ func entrar() -> void:
 		}
 	)
 
+	SessaoJogo.registrar_saida()
 	var erro: Error = get_tree().change_scene_to_file(
 		caminho_cena_destino
 	)

@@ -1,5 +1,10 @@
 extends Node
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_radio: AudioStream
+
+const NarrativaDemo = preload("res://Scripts/narrativa_demo.gd")
+
 enum ContextoSala {
 	CORREDOR,
 	ENFERMAGEM_2,
@@ -17,12 +22,14 @@ enum ContextoSala {
 @export_group("Rádio")
 @export var acao_radio: StringName = &"radio"
 @export var radio_disponivel: bool = true
+@export var assunto_batalha_ti: bool = false
 
 @export_group("Sala atual")
 @export var contexto_sala: ContextoSala = ContextoSala.CORREDOR
-
-# Usado para consultar somente a energia do quadro desta sala.
 @export var identificador_quadro: StringName = &"enfermagem_2"
+
+@export_group("Diagnóstico")
+@export var mostrar_diagnostico: bool = true
 
 var configurado: bool = false
 var conversando: bool = false
@@ -31,11 +38,20 @@ var tempo_bloqueio: float = 0.0
 
 func _ready() -> void:
 	if not is_instance_valid(player):
-		push_error("Rádio: preencha Player.")
+		player = get_parent().get_node_or_null(
+			"Player"
+		) as CharacterBody2D
+
+	if not is_instance_valid(player):
+		push_error(
+			"Rádio: preencha Player no Inspector desta sala."
+		)
 		return
 
 	if not is_instance_valid(caixa_dialogo):
-		push_error("Rádio: preencha Caixa Dialogo.")
+		push_error(
+			"Rádio: preencha Caixa Dialogo no Inspector desta sala."
+		)
 		return
 
 	if (
@@ -47,31 +63,31 @@ func _ready() -> void:
 
 	if not InputMap.has_action(acao_radio):
 		push_error(
-			"Rádio: crie a ação '%s' no Mapa de Entrada."
-			% String(acao_radio)
+			"Rádio: confira a ação " + String(acao_radio)
 		)
 		return
 
 	configurado = true
+	_sincronizar_descobertas.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
 	if not configurado or not radio_disponivel or conversando:
 		return
 
-	if not is_instance_valid(player):
+	if (
+		not is_instance_valid(player)
+		or not is_instance_valid(caixa_dialogo)
+	):
 		return
 
-	if not is_instance_valid(caixa_dialogo):
-		return
-
-	# O rádio fica bloqueado até concluir a apresentação da Stella.
-	if not ProgressoJogo.stella_apresentada:
+	if not ProgressoJogo.stella_apresentada and not assunto_batalha_ti:
 		return
 
 	if (
 		caixa_dialogo.get("ativo") == true
 		or not player.is_physics_processing()
+		or player.get("morto") == true
 	):
 		tempo_bloqueio = 0.2
 		return
@@ -91,23 +107,69 @@ func _physics_process(delta: float) -> void:
 	tempo_bloqueio = 0.2
 
 
-func atender_radio() -> void:
-	var falas: Array[Dictionary] = []
-	var chave_conversa: StringName = &""
-
-	var falou_com_stella_apos_exploracao: bool = (
-		ProgressoJogo.get_meta(
-			&"stella_orientou_saida",
-			false
-		) == true
+func _sincronizar_descobertas() -> void:
+	# Confere também a arma realmente equipada.
+	var arma: Dictionary = InventarioJogo.obter_arma(
+		identificador_jogador
 	)
 
-	# Esta orientação depende exclusivamente da conversa com Stella.
-	# Ligar a energia não libera esta etapa.
-	if falou_com_stella_apos_exploracao:
-		chave_conversa = &"radio_explicou_ferramentas"
+	if not arma.is_empty():
+		NarrativaDemo.registrar("arma_coletada")
 
-		if ProgressoJogo.get_meta(chave_conversa, false) == true:
+	# Recupera fusível, UV e energia registrados no progresso.
+	NarrativaDemo.sincronizar()
+
+	# Registra a descoberta da sala atual.
+	var cena: Node = get_tree().current_scene
+
+	if is_instance_valid(cena):
+		NarrativaDemo.registrar_sala(cena.scene_file_path)
+
+
+func atender_radio() -> void:
+	AudioJogo.tocar(&"radio", som_radio)
+	if assunto_batalha_ti:
+		await atender_batalha_ti()
+		return
+	_sincronizar_descobertas()
+
+	# As novas descobertas têm prioridade sobre notebook e alicate.
+	var conversa: Dictionary = NarrativaDemo.obter_conversa(
+		"radio",
+		nome_personagem
+	)
+
+	if not conversa.is_empty():
+		var novas_falas: Array[Dictionary] = conversa["falas"]
+
+		if mostrar_diagnostico:
+			print("RÁDIO: assunto = ", conversa["evento"])
+
+		var terminou: bool = await mostrar_falas(novas_falas)
+
+		if terminou:
+			NarrativaDemo.concluir(
+				"radio",
+				String(conversa["evento"])
+			)
+
+		return
+
+	# Preserva as conversas anteriores à exploração da TI.
+	await atender_etapas_iniciais()
+
+
+func atender_etapas_iniciais() -> void:
+	var falas: Array[Dictionary] = []
+	var chave: StringName = &""
+
+	if ProgressoJogo.get_meta(
+		&"stella_orientou_saida",
+		false
+	) == true:
+		chave = &"radio_explicou_ferramentas"
+
+		if ProgressoJogo.get_meta(chave, false) == true:
 			falas = criar_lembrete_saida()
 		else:
 			falas = criar_explicacao_ferramentas()
@@ -129,23 +191,15 @@ func atender_radio() -> void:
 		]
 
 	elif contexto_sala == ContextoSala.ENFERMAGEM_2:
-		var chave_energia: StringName = StringName(
+		var energia := StringName(
 			"energia_" + String(identificador_quadro)
 		)
 
-		var chave_fusivel: StringName = StringName(
+		var fusivel := StringName(
 			"fusivel_" + String(identificador_quadro)
 		)
 
-		var energia_restaurada: bool = (
-			ProgressoJogo.get_meta(chave_energia, false) == true
-		)
-
-		var possui_fusivel: bool = (
-			ProgressoJogo.get_meta(chave_fusivel, false) == true
-		)
-
-		if energia_restaurada:
+		if ProgressoJogo.get_meta(energia, false) == true:
 			falas = [
 				fala(
 					nome_personagem,
@@ -157,7 +211,7 @@ func atender_radio() -> void:
 				)
 			]
 
-		elif possui_fusivel:
+		elif ProgressoJogo.get_meta(fusivel, false) == true:
 			falas = [
 				fala(
 					nome_personagem,
@@ -170,15 +224,12 @@ func atender_radio() -> void:
 			]
 
 		else:
-			chave_conversa = StringName(
+			chave = StringName(
 				"radio_orientou_quadro_"
 				+ String(identificador_quadro)
 			)
 
-			if ProgressoJogo.get_meta(
-				chave_conversa,
-				false
-			) == true:
+			if ProgressoJogo.get_meta(chave, false) == true:
 				falas = [
 					fala(
 						"COORDENADOR",
@@ -210,7 +261,6 @@ func atender_radio() -> void:
 				]
 
 	else:
-		# Antes da exploração, não antecipa ferramentas nem outra saída.
 		falas = [
 			fala(
 				"COORDENADOR",
@@ -226,24 +276,23 @@ func atender_radio() -> void:
 			)
 		]
 
-	await mostrar_falas(falas)
+	var terminou: bool = await mostrar_falas(falas)
 
-	# Registra a orientação somente depois de terminar a conversa.
-	if chave_conversa != &"":
-		ProgressoJogo.set_meta(chave_conversa, true)
+	if terminou and chave != &"":
+		ProgressoJogo.set_meta(chave, true)
 
 
 func criar_explicacao_ferramentas() -> Array[Dictionary]:
-	var tem_notebook: bool = possui_ferramenta("notebook")
-	var tem_alicate: bool = possui_ferramenta("alicate")
+	var notebook: bool = possui_ferramenta("notebook")
+	var alicate: bool = possui_ferramenta("alicate")
 
 	var descricao: String = "Não estou carregando ferramentas."
 
-	if tem_notebook and tem_alicate:
+	if notebook and alicate:
 		descricao = "Encontrei um notebook e um alicate."
-	elif tem_notebook:
+	elif notebook:
 		descricao = "Encontrei um notebook."
-	elif tem_alicate:
+	elif alicate:
 		descricao = "Encontrei um alicate."
 
 	var falas: Array[Dictionary] = [
@@ -251,13 +300,10 @@ func criar_explicacao_ferramentas() -> Array[Dictionary]:
 			"COORDENADOR",
 			"O que você encontrou na enfermagem?"
 		),
-		fala(
-			nome_personagem,
-			descricao
-		)
+		fala(nome_personagem, descricao)
 	]
 
-	if tem_notebook:
+	if notebook:
 		falas.append(
 			fala(
 				"COORDENADOR",
@@ -265,7 +311,7 @@ func criar_explicacao_ferramentas() -> Array[Dictionary]:
 			)
 		)
 
-	if tem_alicate:
+	if alicate:
 		falas.append(
 			fala(
 				"COORDENADOR",
@@ -273,7 +319,7 @@ func criar_explicacao_ferramentas() -> Array[Dictionary]:
 			)
 		)
 
-	if not tem_notebook and not tem_alicate:
+	if not notebook and not alicate:
 		falas.append(
 			fala(
 				"COORDENADOR",
@@ -351,6 +397,52 @@ func fala(nome: String, texto: String) -> Dictionary:
 	}
 
 
-func mostrar_falas(falas: Array[Dictionary]) -> void:
+func mostrar_falas(falas: Array[Dictionary]) -> bool:
+	if not is_instance_valid(caixa_dialogo):
+		return false
+
+	if caixa_dialogo.get("configurado") == false:
+		push_warning(
+			"Rádio: a caixa de diálogo não está configurada."
+		)
+		return false
+
+	if caixa_dialogo.get("ativo") == true or falas.is_empty():
+		return false
+
 	caixa_dialogo.call("iniciar_dialogo", falas)
+
+	# Evita esperar indefinidamente se a caixa recusou abrir.
+	if caixa_dialogo.get("ativo") != true:
+		return false
+
 	await Signal(caixa_dialogo, "dialogo_finalizado")
+	return true
+
+func criar_falas_ti() -> Array[Dictionary]:
+	var falas: Array[Dictionary] = []
+	if ProgressoJogo.get_meta(&"radio_batalha_ti_explicado", false) != true:
+		falas = [
+			fala(nome_personagem, "Coordenador, tem um robô de limpeza me atacando! E aquele computador está disparando folhas!"),
+			fala("COORDENADOR", "Meu Deus... é o Zelador Zero, um projeto do time de robótica. O Professor.exe é o servidor experimental da TI. Até eles foram afetados?"),
+			fala(nome_personagem, "Eu achei que esse vírus só atingisse pessoas."),
+			fala("COORDENADOR", "Também achei. Mas essas máquinas não são organismos vivos... algo está interferindo nos sistemas delas. Não parece um acidente comum."),
+			fala("COORDENADOR", "O quadro corta a alimentação do servidor, mas também apaga a luz. O Zelador usa bateria própria e continuará ativo."),
+			fala("COORDENADOR", "Atraia o robô para a água que ele espalha e aplique o choque. Fora da poça, o choque só paralisa. Use isso para interromper as investidas."),
+			fala(nome_personagem, "Entendido. Primeiro sobreviver; depois a gente descobre quem fez isso.")
+		]
+	else:
+		var quadro: Node = get_parent().get_node_or_null("quadroeletrico/Interacao")
+		var zelador: Node = get_parent().get_node_or_null("Zelador")
+		if is_instance_valid(zelador) and zelador.get("morto") == true:
+			falas = [fala("COORDENADOR", "O Zelador caiu. Desligue a alimentação do Professor.exe no quadro para encerrar o perigo.")]
+		elif is_instance_valid(quadro) and quadro.get("luz_restaurada") == false:
+			falas = [fala("COORDENADOR", "O servidor está sem energia, mas o robô ainda tem bateria. Use a lanterna e espere uma poça para provocar a sobrecarga.")]
+		else:
+			falas = [fala("COORDENADOR", "O Zelador está acelerando os ataques. Interrompa a investida com choque e use as poças contra ele. O quadro controla o servidor.")]
+	return falas
+
+func atender_batalha_ti() -> void:
+	var terminou: bool = await mostrar_falas(criar_falas_ti())
+	if terminou:
+		ProgressoJogo.set_meta(&"radio_batalha_ti_explicado", true)

@@ -1,5 +1,9 @@
 extends Area2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_porta: AudioStream
+@export var som_bloqueado: AudioStream
+
 @export_group("Referências")
 @export var player: CharacterBody2D
 @export var caixa_dialogo: Control
@@ -59,6 +63,7 @@ func validar_configuracao() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not SessaoJogo.pode_usar_porta(): return
 	if not configurado or ocupado:
 		return
 
@@ -97,6 +102,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func mostrar_porta_trancada() -> void:
+	AudioJogo.tocar(&"bloqueado", som_bloqueado)
 	var falas: Array[Dictionary] = [
 		{
 			"nome": "",
@@ -112,6 +118,9 @@ func mostrar_porta_trancada() -> void:
 
 
 func entrar_na_enfermagem() -> void:
+	if not SessaoJogo.pode_usar_porta():
+		return
+	AudioJogo.tocar(&"porta", som_porta)
 	if not is_instance_valid(player):
 		ocupado = false
 		return
@@ -145,6 +154,7 @@ func entrar_na_enfermagem() -> void:
 	elif tinha_chegada:
 		ProgressoJogo.remove_meta(&"chegada_pendente")
 
+	SessaoJogo.registrar_saida()
 	var erro: Error = get_tree().change_scene_to_packed(
 		cena_enfermagem
 	)

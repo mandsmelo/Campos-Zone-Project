@@ -1,5 +1,8 @@
 extends Node
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_impacto: AudioStream
+
 signal explosao_finalizada
 
 @export_group("Referências")
@@ -254,6 +257,7 @@ func ajustar_efeito_tela() -> void:
 
 
 func iniciar_explosao() -> void:
+	AudioJogo.tocar(&"impacto", som_impacto)
 	if iniciou:
 		return
 

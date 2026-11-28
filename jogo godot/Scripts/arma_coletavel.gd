@@ -25,6 +25,7 @@ var e_descarte: bool = false
 
 var configurado: bool = false
 var ocupado: bool = false
+var jogador_interagindo: CharacterBody2D
 
 
 func _ready() -> void:
@@ -76,34 +77,16 @@ func diagnosticar(texto: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not configurado or ocupado:
 		return
-
-	if not event.is_action_pressed(acao_interagir):
+	if is_instance_valid(caixa_dialogo) and caixa_dialogo.get("ativo") == true:
 		return
-
-	if event.is_echo():
+	var jogador: CharacterBody2D = Cooperativo.jogador_na_interacao(self, player, event, acao_interagir)
+	if not is_instance_valid(jogador):
 		return
-
-	if not is_instance_valid(player):
-		return
-
-	if not player.is_physics_processing():
-		return
-
-	if player.get("morto") == true:
-		return
-
-	if is_instance_valid(caixa_dialogo):
-		if caixa_dialogo.get("ativo") == true:
-			return
-
-	if not overlaps_body(player):
-		return
-
 	get_viewport().set_input_as_handled()
-
+	jogador_interagindo = jogador
+	identificador_jogador = Cooperativo.id_jogador(jogador)
 	ocupado = true
 	recolher_ou_trocar()
-
 	if configurado:
 		ocupado = false
 
@@ -150,6 +133,8 @@ func recolher_ou_trocar() -> void:
 			"Arma trocada. A anterior foi registrada no chão."
 		)
 
+	preload("res://Scripts/narrativa_demo.gd").registrar("arma_coletada")
+
 	# O controlador cria a arma anterior no local registrado.
 	# Este objeto foi recolhido e pode ser removido.
 	configurado = false
@@ -162,8 +147,9 @@ func recolher_ou_trocar() -> void:
 
 
 func obter_posicao_descarte() -> Vector2:
+	var dono: CharacterBody2D = jogador_interagindo if is_instance_valid(jogador_interagindo) else player
 	var direcao: Vector2 = Vector2.DOWN
-	var valor: Variant = player.get("ultima_direcao")
+	var valor: Variant = dono.get("ultima_direcao")
 
 	if valor is Vector2:
 		direcao = valor
@@ -171,7 +157,7 @@ func obter_posicao_descarte() -> Vector2:
 	if direcao.is_zero_approx():
 		direcao = Vector2.DOWN
 
-	var inicio: Vector2 = player.global_position
+	var inicio: Vector2 = dono.global_position
 
 	var destino: Vector2 = (
 		inicio
@@ -183,15 +169,15 @@ func obter_posicao_descarte() -> Vector2:
 	var consulta := PhysicsRayQueryParameters2D.create(
 		inicio,
 		destino,
-		player.collision_mask
+		dono.collision_mask
 	)
 
-	consulta.exclude = [player.get_rid()]
+	consulta.exclude = [dono.get_rid()]
 	consulta.collide_with_areas = false
 	consulta.collide_with_bodies = true
 
 	var resultado: Dictionary = (
-		player.get_world_2d().direct_space_state.intersect_ray(
+		dono.get_world_2d().direct_space_state.intersect_ray(
 			consulta
 		)
 	)

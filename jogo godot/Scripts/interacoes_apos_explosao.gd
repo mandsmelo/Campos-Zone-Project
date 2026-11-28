@@ -1,5 +1,7 @@
 extends Node
 
+const NarrativaDemo = preload("res://Scripts/narrativa_demo.gd")
+
 @export_group("Referências")
 @export var player: CharacterBody2D
 @export var caixa_dialogo: Node
@@ -20,6 +22,8 @@ extends Node
 
 # Ative apenas para testar sem executar a explosão.
 @export var liberar_sem_explosao: bool = false
+
+var jogador_conversa: CharacterBody2D
 
 var configurado: bool = false
 var interacoes_liberadas: bool = false
@@ -118,29 +122,23 @@ func _physics_process(delta: float) -> void:
 	if not Input.is_action_just_pressed(acao_interagir):
 		return
 
-	var perto_stella: bool = (Cooperativo.jogador_na_interacao(area_stella, player) != null)
-	var perto_coordenador: bool = (
-		(Cooperativo.jogador_na_interacao(area_coordenador, player) != null)
+	var jogador_stella: CharacterBody2D = Cooperativo.jogador_na_interacao(
+		area_stella, player, null, acao_interagir
 	)
-
-	if not perto_stella and not perto_coordenador:
+	var jogador_coordenador: CharacterBody2D = Cooperativo.jogador_na_interacao(
+		area_coordenador, player, null, acao_interagir
+	)
+	if not is_instance_valid(jogador_stella) and not is_instance_valid(jogador_coordenador):
 		return
-
-	# Se as áreas se sobrepõem, conversa com o mais próximo.
-	if perto_stella and perto_coordenador:
-		var distancia_stella: float = (
-			player.global_position.distance_squared_to(
-				area_stella.global_position
-			)
+	var perto_stella: bool = is_instance_valid(jogador_stella)
+	if perto_stella and is_instance_valid(jogador_coordenador):
+		perto_stella = jogador_stella.global_position.distance_squared_to(
+			area_stella.global_position
+		) <= jogador_coordenador.global_position.distance_squared_to(
+			area_coordenador.global_position
 		)
-
-		var distancia_coordenador: float = (
-			player.global_position.distance_squared_to(
-				area_coordenador.global_position
-			)
-		)
-
-		perto_stella = distancia_stella <= distancia_coordenador
+	jogador_conversa = jogador_stella if perto_stella else jogador_coordenador
+	identificador_jogador = Cooperativo.id_jogador(jogador_conversa)
 
 	conversando = true
 
@@ -156,6 +154,15 @@ func _physics_process(delta: float) -> void:
 func conversar_stella() -> void:
 	if not ProgressoJogo.stella_apresentada:
 		await apresentar_stella()
+		return
+
+	var conversa: Dictionary = NarrativaDemo.obter_conversa(
+		"stella", nome_personagem, nome_stella
+	)
+	if not conversa.is_empty():
+		var novas_falas: Array[Dictionary] = conversa["falas"]
+		await mostrar_falas(novas_falas)
+		NarrativaDemo.concluir("stella", String(conversa["evento"]))
 		return
 
 	if possui_alguma_ferramenta():
@@ -204,6 +211,10 @@ func conversar_stella() -> void:
 
 
 func apresentar_stella() -> void:
+	# Guarda quem iniciou antes de aguardar as falas.
+	var destinatario: CharacterBody2D = jogador_conversa
+	if not is_instance_valid(destinatario):
+		destinatario = player
 	await mostrar_falas([
 		{
 			"nome": "ESTUDANTE",
@@ -222,15 +233,21 @@ func apresentar_stella() -> void:
 		}
 	])
 
-	# Entrega a lanterna e mantém a posse entre as cenas.
-	ProgressoJogo.possui_lanterna = true
-
-	if not is_instance_valid(lanterna):
-		lanterna = player.get_node_or_null("Lanterna")
-
-	if is_instance_valid(lanterna):
-		if lanterna.has_method("pegar_lanterna"):
-			lanterna.call("pegar_lanterna")
+	# A lanterna pertence ao jogador que iniciou esta conversa.
+	if is_instance_valid(destinatario):
+		var luz: Node = destinatario.get_node_or_null("Lanterna")
+		if is_instance_valid(luz) and luz.has_method("trocar_lanterna"):
+			var entregue: bool = luz.call(
+				"trocar_lanterna", "normal", &"lanterna_stella", null
+			) == true
+			if entregue:
+				luz.set("bateria_atual", float(luz.get("bateria_maxima")))
+				luz.call("atualizar_indicador_bateria")
+				ProgressoJogo.salvar_estado_player(destinatario)
+			else:
+				push_error("Stella: não foi possível entregar a lanterna.")
+		else:
+			push_error("Stella: o jogador está sem o nó Lanterna configurado.")
 
 	await mostrar_falas([
 		{
@@ -258,7 +275,8 @@ func apresentar_stella() -> void:
 	ProgressoJogo.possui_chave_enfermaria = true
 
 	# Compatibilidade com portas antigas que consultavam o player.
-	player.set_meta(&"possui_chave_enfermaria", true)
+	if is_instance_valid(destinatario):
+		destinatario.set_meta(&"possui_chave_enfermaria", true)
 
 	ProgressoJogo.stella_apresentada = true
 
@@ -315,6 +333,13 @@ func conversar_apos_exploracao() -> void:
 
 
 func conversar_coordenador() -> void:
+	var conversa: Dictionary = NarrativaDemo.obter_conversa("radio", nome_personagem)
+	if not conversa.is_empty():
+		var novas_falas: Array[Dictionary] = conversa["falas"]
+		await mostrar_falas(novas_falas)
+		NarrativaDemo.concluir("radio", String(conversa["evento"]))
+		return
+
 	var texto: String = (
 		"Encontre uma saída e peça ajuda. "
 		+ "Não tente levantar os escombros sozinho."

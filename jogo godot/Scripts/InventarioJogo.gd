@@ -1,5 +1,8 @@
 extends Node
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_coletar: AudioStream
+
 signal inventario_alterado(jogador: StringName)
 
 const LIMITE_FERRAMENTAS: int = 2
@@ -92,6 +95,7 @@ func tentar_recolher(
 	ferramentas_por_jogador[jogador] = ferramentas
 	objetos_recolhidos[id_objeto] = true
 
+	AudioJogo.tocar(&"coletar", som_coletar)
 	inventario_alterado.emit(jogador)
 	return true
 
@@ -206,6 +210,7 @@ func trocar_arma(
 		descartes
 	)
 
+	AudioJogo.tocar(&"coletar", som_coletar)
 	inventario_alterado.emit(jogador)
 	return true
 

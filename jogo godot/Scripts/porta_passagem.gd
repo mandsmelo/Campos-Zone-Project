@@ -1,5 +1,8 @@
 extends Area2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_porta: AudioStream
+
 @export_group("Referências")
 @export var player: CharacterBody2D
 
@@ -45,6 +48,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not SessaoJogo.pode_usar_porta(): return
 	if not configurado or trocando_cena:
 		return
 
@@ -86,6 +90,9 @@ func _physics_process(delta: float) -> void:
 
 
 func trocar_de_sala() -> void:
+	if not SessaoJogo.pode_usar_porta():
+		return
+	AudioJogo.tocar(&"porta", som_porta)
 	# Guarda em qual ponto o personagem deve aparecer.
 	ProgressoJogo.set_meta(
 		&"chegada_pendente",
@@ -95,6 +102,7 @@ func trocar_de_sala() -> void:
 		}
 	)
 
+	SessaoJogo.registrar_saida()
 	var erro: Error = get_tree().change_scene_to_file(
 		caminho_cena_destino
 	)

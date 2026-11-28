@@ -1,5 +1,8 @@
 extends Area2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_porta: AudioStream
+
 @export_group("Referências")
 @export var player: CharacterBody2D
 
@@ -38,6 +41,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not SessaoJogo.pode_usar_porta(): return
 	if trocando_cena:
 		return
 
@@ -54,7 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
 
-	if not overlaps_body(player):
+	if not is_instance_valid(Cooperativo.jogador_na_interacao(self, player, event, acao_interagir)):
 		return
 
 	get_viewport().set_input_as_handled()
@@ -66,6 +70,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func entrar_na_sala() -> void:
+	if not SessaoJogo.pode_usar_porta():
+		return
+	AudioJogo.tocar(&"porta", som_porta)
+	SessaoJogo.registrar_saida()
 	var erro := get_tree().change_scene_to_file(
 		caminho_cena_destino
 	)

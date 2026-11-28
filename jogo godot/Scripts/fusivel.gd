@@ -1,5 +1,8 @@
 extends Area2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_coletar: AudioStream
+
 @export_group("Referências")
 @export var player: CharacterBody2D
 @export var caixa_dialogo: Node
@@ -15,6 +18,7 @@ extends Area2D
 
 var configurado: bool = false
 var recolhendo: bool = false
+var jogador_interagindo: CharacterBody2D
 
 
 func chave_fusivel() -> StringName:
@@ -95,7 +99,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not player.is_physics_processing():
 		return
 
-	if not overlaps_body(player):
+	jogador_interagindo = Cooperativo.jogador_na_interacao(self, player, event, acao_interagir)
+	if not is_instance_valid(jogador_interagindo):
 		return
 
 	get_viewport().set_input_as_handled()
@@ -110,12 +115,15 @@ func possui_algum_fusivel() -> bool:
 	for chave in ProgressoJogo.get_meta_list():
 		if String(chave).begins_with("fusivel_"):
 			if ProgressoJogo.get_meta(chave, false) == true:
-				return true
+				var dono: StringName = StringName(ProgressoJogo.get_meta(StringName("dono_" + String(chave)), &"jogador_1"))
+				var id: StringName = Cooperativo.id_jogador(jogador_interagindo) if is_instance_valid(jogador_interagindo) else &"jogador_1"
+				if dono == id: return true
 
 	return false
 
 
 func recolher() -> void:
+	AudioJogo.tocar(&"coletar", som_coletar)
 	if possui_algum_fusivel():
 		await mostrar_mensagem(
 			"Você já carrega um fusível. Instale-o antes de recolher outro."
@@ -124,9 +132,12 @@ func recolher() -> void:
 
 	# Posse atual, consultada pelo quadro elétrico.
 	ProgressoJogo.set_meta(chave_fusivel(), true)
+	ProgressoJogo.set_meta(StringName("dono_" + String(chave_fusivel())), Cooperativo.id_jogador(jogador_interagindo) if is_instance_valid(jogador_interagindo) else &"jogador_1")
 
 	# Histórico de coleta, para não reaparecer após o uso.
 	ProgressoJogo.set_meta(chave_coleta(), true)
+	if identificador_quadro == &"corredor_cena_2":
+		preload("res://Scripts/narrativa_demo.gd").registrar("fusivel_ti")
 
 	configurado = false
 	ocultar_fusivel()

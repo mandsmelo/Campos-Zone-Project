@@ -73,47 +73,19 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if (
-		not configurado
-		or not event.is_action_pressed(acao_interagir)
-		or event.is_echo()
-	):
+	if not configurado:
 		return
-
-	if (
-		not is_instance_valid(player)
-		or not player.is_physics_processing()
-	):
+	var jogador: CharacterBody2D = Cooperativo.jogador_na_interacao(self, player, event, acao_interagir)
+	if not is_instance_valid(jogador):
 		return
-
-	if player.get("morto") == true or not overlaps_body(player):
+	var luz: Node = jogador.get_node_or_null("Lanterna")
+	if not is_instance_valid(luz) or not luz.has_method("trocar_lanterna"):
 		return
-
-	var lanterna: Node = player.get_node_or_null("Lanterna")
-
-	if (
-		not is_instance_valid(lanterna)
-		or not lanterna.has_method("trocar_lanterna")
-	):
-		push_error(
-			"O filho Lanterna precisa do script atualizado."
-		)
-		return
-
 	get_viewport().set_input_as_handled()
-
-	var trocou: bool = bool(
-		lanterna.call(
-			"trocar_lanterna",
-			tipo_lanterna,
-			id_objeto,
-			imagem
-		)
-	)
-
-	if trocou:
+	if luz.call("trocar_lanterna", tipo_lanterna, id_objeto, imagem):
+		if tipo_lanterna == "uv":
+			preload("res://Scripts/narrativa_demo.gd").registrar("lanterna_uv")
 		configurado = false
 		hide()
-
 		set_deferred("monitoring", false)
 		queue_free()

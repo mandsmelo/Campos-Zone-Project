@@ -1,5 +1,16 @@
 extends Area2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_fusivel: AudioStream
+@export var som_quadro: AudioStream
+signal energia_alterada(ligada: bool)
+@export_group("Modo interruptor / chefes")
+@export var exigir_fusivel: bool = true
+@export var permitir_alternar: bool = false
+@export var energia_inicial: bool = true
+@export var alvo_energia: Node
+
+
 @export_group("Referências")
 @export var player: CharacterBody2D
 @export var sprite_quadro: AnimatedSprite2D
@@ -39,6 +50,7 @@ var distancia_maxima_drop: float = 60.0
 var abertura_drop_graus: float = 45.0
 
 var configurado: bool = false
+var jogador_interagindo: CharacterBody2D
 var ativado: bool = false
 var animando: bool = false
 var luz_restaurada: bool = false
@@ -60,6 +72,10 @@ func _ready() -> void:
 	sprite_quadro.frame = 0
 
 	configurado = true
+	if permitir_alternar:
+		var ligada: bool = bool(ProgressoJogo.get_meta(identificador_energia, energia_inicial))
+		mudar_energia(ligada)
+		return
 
 	# Restaura o visual de um quadro já consertado.
 	if ProgressoJogo.get_meta(identificador_energia, false) == true:
@@ -159,10 +175,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
 
-	if not overlaps_body(player):
+	jogador_interagindo = Cooperativo.jogador_na_interacao(self, player, event, acao_interagir)
+	if not is_instance_valid(jogador_interagindo):
 		return
 
 	get_viewport().set_input_as_handled()
+
+	if permitir_alternar:
+		if exigir_fusivel and not luz_restaurada and not tem_fusivel():
+			mostrar_mensagem("Está faltando um fusível.")
+			return
+		if exigir_fusivel and tem_fusivel():
+			ProgressoJogo.set_meta(identificador_fusivel, false)
+		mudar_energia(not luz_restaurada)
+		return
 
 	if luz_restaurada:
 		mostrar_mensagem("A energia desta sala já foi restaurada.")
@@ -171,7 +197,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if ativado:
 		return
 
-	if not tem_fusivel():
+	if exigir_fusivel and not tem_fusivel():
 		mostrar_mensagem(
 			"Está faltando um fusível no quadro. Procure pelo chão, perto dele."
 		)
@@ -181,6 +207,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func tem_fusivel() -> bool:
+	var dono: StringName = StringName(ProgressoJogo.get_meta(StringName("dono_" + String(identificador_fusivel)), &"jogador_1"))
+	var id: StringName = Cooperativo.id_jogador(jogador_interagindo) if is_instance_valid(jogador_interagindo) else &"jogador_1"
+	if dono != id: return false
 	return ProgressoJogo.get_meta(
 		identificador_fusivel, false
 	) == true
@@ -204,6 +233,7 @@ func mostrar_mensagem(texto: String) -> void:
 
 
 func instalar_fusivel() -> void:
+	AudioJogo.tocar(&"fusivel", som_fusivel)
 	conversando = true
 
 	var falas: Array[Dictionary] = [
@@ -228,6 +258,7 @@ func instalar_fusivel() -> void:
 
 
 func ativar_quadro() -> void:
+	AudioJogo.tocar(&"quadro", som_quadro)
 	if ativado or not configurado:
 		return
 
@@ -287,6 +318,8 @@ func avancar_quadro() -> void:
 			luz_restaurada = true
 
 			ProgressoJogo.set_meta(identificador_energia, true)
+			if identificador_energia == &"energia_corredor_cena_2":
+				preload("res://Scripts/narrativa_demo.gd").registrar("ti_concluida")
 
 			if is_instance_valid(lanterna):
 				lanterna.call("definir_escuridao", false)
@@ -366,3 +399,25 @@ func dropar_pilhas() -> void:
 			)
 
 		pilha.call("lancar", deslocamento_local)
+
+func mudar_energia(ligada: bool) -> void:
+	AudioJogo.tocar(&"quadro", som_quadro)
+	luz_restaurada = ligada
+	ativado = ligada
+	animando = ligada
+	pilhas_dropadas = true
+	tempo_acumulado = 0.0
+	quadro_atual = primeiro_quadro_loop - 1 if ligada else 0
+	sprite_quadro.stop()
+	sprite_quadro.frame = quadro_atual
+	ProgressoJogo.set_meta(identificador_energia, ligada)
+	if is_instance_valid(alvo_energia) and alvo_energia.has_method("definir_energia"):
+		alvo_energia.call("definir_energia", ligada)
+	var lista: Array[CharacterBody2D] = Cooperativo.jogadores()
+	if is_instance_valid(player) and not lista.has(player):
+		lista.append(player)
+	for jogador in lista:
+		var luz: Node = jogador.get_node_or_null("Lanterna")
+		if is_instance_valid(luz) and luz.has_method("definir_escuridao"):
+			luz.call("definir_escuridao", not ligada)
+	energia_alterada.emit(ligada)

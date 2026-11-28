@@ -1,5 +1,13 @@
 extends CharacterBody2D
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_passo: AudioStream
+@export var som_pular: AudioStream
+@export var som_dano: AudioStream
+@export var som_morte: AudioStream
+@export var som_game_over: AudioStream
+@export var som_cura: AudioStream
+
 signal vida_alterada(vida: int)
 
 @export_group("Cooperativo")
@@ -73,6 +81,7 @@ var inicializado: bool = false
 
 
 func _ready() -> void:
+	add_to_group("player")
 	vida_maxima = maxi(vida_maxima, 1)
 	stamina_maxima = maxf(stamina_maxima, 1.0)
 
@@ -90,8 +99,7 @@ func _ready() -> void:
 	sprite.play("idle_frente")
 
 	# Recupera a vida e a stamina da sala anterior ou do checkpoint.
-	if numero_jogador == 1:
-		ProgressoJogo.aplicar_estado_player(self)
+	ProgressoJogo.aplicar_estado_player(self)
 
 	inicializado = true
 
@@ -99,12 +107,13 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	if numero_jogador == 1 and inicializado and not morto:
+	if inicializado and not morto and not ProgressoJogo.reinicio_em_andamento:
 		ProgressoJogo.salvar_estado_player(self)
 
 
 func atualizar_interface_inicial() -> void:
 	if numero_jogador == 2:
+		vida_alterada.emit(vida_atual)
 		return
 	if not is_instance_valid(indicador_stamina):
 		indicador_stamina = get_tree().get_first_node_in_group(
@@ -120,6 +129,12 @@ func _physics_process(delta: float) -> void:
 		return
 	if numero_jogador == 2 and Cooperativo.bloqueado():
 		velocity = Vector2.ZERO
+		return
+
+	if get_meta(&"operando_guindaste", false):
+		velocity = Vector2.ZERO
+		animacao_parado()
+		atualizar_stamina(delta, false, true)
 		return
 
 	if tempo_recuo > 0.0:
@@ -194,7 +209,9 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		animacao_parado()
 
+	var posicao_antes_passo: Vector2 = global_position
 	move_and_slide()
+	_tocar_passos(delta, posicao_antes_passo)
 
 	if rastejando:
 		estado_movimento = &"rastejando"
@@ -286,6 +303,7 @@ func receber_impacto(
 	if agora < proximo_dano_permitido:
 		return
 
+	AudioJogo.tocar(&"dano", som_dano)
 	proximo_dano_permitido = agora + int(
 		maxf(intervalo_entre_danos, 0.0) * 1000.0
 	)
@@ -318,6 +336,8 @@ func morrer() -> void:
 		vida_alterada.emit(vida_atual)
 		return
 
+	AudioJogo.tocar(&"morte", som_morte)
+	var duracao_game_over: float = AudioJogo.tocar_game_over(som_game_over)
 	morto = true
 	velocity = Vector2.ZERO
 	tempo_recuo = 0.0
@@ -332,7 +352,7 @@ func morrer() -> void:
 	animacao_parado()
 
 	await get_tree().create_timer(
-		maxf(tempo_antes_de_retornar, 0.05)
+		maxf(tempo_antes_de_retornar, maxf(duracao_game_over, 0.05))
 	).timeout
 
 	ProgressoJogo.restaurar_apos_morte()
@@ -364,6 +384,7 @@ func pular() -> void:
 	if pulando or morto:
 		return
 
+	if SessaoJogo.em_jogo: AudioJogo.tocar(&"pular", som_pular)
 	pulando = true
 	atualizar_colisor(false)
 
@@ -473,7 +494,17 @@ func recuperar_vida(quantidade: int = 1) -> bool:
 	if morto or quantidade <= 0 or vida_atual >= vida_maxima:
 		return false
 
+	AudioJogo.tocar(&"cura", som_cura)
 	vida_atual = mini(vida_atual + quantidade, vida_maxima)
 	vida_alterada.emit(vida_atual)
 
 	return true
+
+var _tempo_passo: float = 0.0
+func _tocar_passos(delta: float, anterior: Vector2) -> void:
+	_tempo_passo -= delta
+	if not SessaoJogo.em_jogo or pulando or global_position.distance_to(anterior) < 0.1:
+		return
+	if _tempo_passo <= 0.0:
+		_tempo_passo = 0.24 if velocity.length() > velocidade + 1.0 else 0.40
+		AudioJogo.tocar(&"passo", som_passo, global_position)

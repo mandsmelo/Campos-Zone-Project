@@ -1,5 +1,9 @@
 extends CanvasLayer
 
+@export_group("Áudio — vazio usa o som padrão")
+@export var som_dialogo: AudioStream
+@export var som_fim_dialogo: AudioStream
+
 @export_group("Referências")
 @export var player: CharacterBody2D
 @export var caixa_dialogo: Node
@@ -16,6 +20,7 @@ extends CanvasLayer
 @export var imagem_lanterna: Texture2D
 @export var imagem_lanterna_uv: Texture2D
 
+var jogador_menu: CharacterBody2D
 var aberto: bool = false
 var configurado: bool = false
 var pausa_anterior: bool = false
@@ -201,21 +206,21 @@ func criar_interface() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not configurado or event.is_echo():
-		return
-
-	if event.is_action_pressed(acao_inventario):
-		if aberto:
+	if not configurado or event.is_echo() or ProgressoJogo.reinicio_em_andamento: return
+	for fim in get_tree().get_nodes_in_group("telas_fim_demo"):
+		if fim.get("exibida") == true: return
+	if aberto:
+		if (is_instance_valid(jogador_menu) and Cooperativo.comando_pressionado(jogador_menu, acao_inventario, event)) or event.is_action_pressed("ui_cancel"):
 			get_viewport().set_input_as_handled()
 			fechar()
-
-		elif pode_abrir():
-			get_viewport().set_input_as_handled()
-			abrir()
-
-	elif aberto and event.is_action_pressed("ui_cancel"):
+		return
+	var jogador: CharacterBody2D = Cooperativo.jogador_do_comando(acao_inventario, player, event)
+	if is_instance_valid(jogador) and Cooperativo.pode_interagir(jogador) and not get_tree().paused:
+		if is_instance_valid(caixa_dialogo) and caixa_dialogo.get("ativo") == true: return
+		jogador_menu = jogador
+		identificador_jogador = Cooperativo.id_jogador(jogador)
 		get_viewport().set_input_as_handled()
-		fechar()
+		abrir()
 
 
 func pode_abrir() -> bool:
@@ -236,12 +241,13 @@ func pode_abrir() -> bool:
 
 
 func abrir() -> void:
+	AudioJogo.tocar(&"dialogo", som_dialogo)
 	atualizar_itens()
 
-	player.velocity = Vector2.ZERO
+	jogador_menu.velocity = Vector2.ZERO
 
-	if player.has_method("animacao_parado"):
-		player.call("animacao_parado")
+	if jogador_menu.has_method("animacao_parado"):
+		jogador_menu.call("animacao_parado")
 
 	pausa_anterior = get_tree().paused
 	get_tree().paused = true
@@ -255,6 +261,7 @@ func abrir() -> void:
 
 
 func fechar() -> void:
+	AudioJogo.tocar(&"fim_dialogo", som_fim_dialogo)
 	if not aberto:
 		return
 
@@ -295,6 +302,7 @@ func atualizar_itens() -> void:
 		if (
 			String(chave).begins_with("fusivel_")
 			and ProgressoJogo.get_meta(chave, false) == true
+			and StringName(ProgressoJogo.get_meta(StringName("dono_" + String(chave)), &"jogador_1")) == identificador_jogador
 		):
 			identificador_fusivel_carregado = (
 				String(chave).trim_prefix("fusivel_")
@@ -309,15 +317,9 @@ func atualizar_itens() -> void:
 
 	var tipo_lanterna: String = ""
 
-	if ProgressoJogo.possui_lanterna:
-		tipo_lanterna = (
-			"lanterna_uv"
-			if ProgressoJogo.get_meta(
-				&"lanterna_tipo",
-				"normal"
-			) == "uv"
-			else "lanterna"
-		)
+	var luz: Node = jogador_menu.get_node_or_null("Lanterna") if is_instance_valid(jogador_menu) else null
+	if is_instance_valid(luz) and bool(luz.call("tem_lanterna")):
+		tipo_lanterna = "lanterna_uv" if luz.call("tipo_equipado") == "uv" else "lanterna"
 
 	tipos_nos_espacos.append(tipo_lanterna)
 
