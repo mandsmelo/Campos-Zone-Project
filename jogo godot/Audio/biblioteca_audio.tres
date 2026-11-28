@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="" load_steps=49 format=3]
+
+[ext_resource type="Script" path="res://Scripts/biblioteca_audio.gd" id="1"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/select_001.wav" id="2"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/confirmation_001.wav" id="3"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/open_001.wav" id="4"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/error_001.wav" id="5"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/rugido.wav" id="6"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/passo.wav" id="7"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/pluck_001.wav" id="8"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/dano.wav" id="9"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/morte.wav" id="10"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/confirmation_001.wav" id="11"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/drop_001.wav" id="12"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/switch_001.wav" id="13"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/confirmation_001.wav" id="14"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/choque.wav" id="15"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/porta.wav" id="16"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/error_001.wav" id="17"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/switch_001.wav" id="18"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/click_001.wav" id="19"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/radio.wav" id="20"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/open_001.wav" id="21"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/letra.wav" id="22"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/click_001.wav" id="23"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/close_001.wav" id="24"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/alarme.wav" id="25"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/confirmation_001.wav" id="26"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/error_001.wav" id="27"]
+[ext_resource type="AudioStream" path="res://Audio/Kenney/tick_001.wav" id="28"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/motor.wav" id="29"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/impacto.wav" id="30"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/agua.wav" id="31"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/splash.wav" id="32"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/papel.wav" id="33"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/agua.wav" id="34"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/splash.wav" id="35"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/splash.wav" id="36"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/rugido.wav" id="37"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/vitoria.wav" id="38"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/motor.wav" id="39"]
+[ext_resource type="AudioStream" path="res://Audio/Musicas/menu.wav" id="40"]
+[ext_resource type="AudioStream" path="res://Audio/Musicas/ambiente.wav" id="41"]
+[ext_resource type="AudioStream" path="res://Audio/Musicas/chefe.wav" id="42"]
+
+[ext_resource type="AudioStream" path="res://Audio/Musicas/enfermagem.wav" id="43"]
+[ext_resource type="AudioStream" path="res://Audio/Musicas/lula.wav" id="44"]
+[ext_resource type="AudioStream" path="res://Audio/Musicas/chefes_ti.wav" id="45"]
+[ext_resource type="AudioStream" path="res://Audio/Musicas/game_over.wav" id="46"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/chave_drop.wav" id="47"]
+[ext_resource type="AudioStream" path="res://Audio/Efeitos/zumbi_ambiente.wav" id="48"]
+
+[resource]
+script = ExtResource("1")
+menu_mover = ExtResource("2")
+menu_confirmar = ExtResource("3")
+continuar = ExtResource("4")
+erro = ExtResource("5")
+iniciar = ExtResource("6")
+passo = ExtResource("7")
+pular = ExtResource("8")
+dano = ExtResource("9")
+morte = ExtResource("10")
+cura = ExtResource("11")
+coletar = ExtResource("12")
+lanterna = ExtResource("13")
+pilha = ExtResource("14")
+choque = ExtResource("15")
+porta = ExtResource("16")
+bloqueado = ExtResource("17")
+quadro = ExtResource("18")
+fusivel = ExtResource("19")
+radio = ExtResource("20")
+dialogo = ExtResource("21")
+letra = ExtResource("22")
+avancar = ExtResource("23")
+fim_dialogo = ExtResource("24")
+hacker = ExtResource("25")
+acerto = ExtResource("26")
+falha = ExtResource("27")
+tecla = ExtResource("28")
+guindaste = ExtResource("29")
+impacto = ExtResource("30")
+agua = ExtResource("31")
+splash = ExtResource("32")
+papel = ExtResource("33")
+tinta = ExtResource("34")
+escorregar = ExtResource("35")
+tentaculo = ExtResource("36")
+zumbi = ExtResource("37")
+vitoria = ExtResource("38")
+mecanismo = ExtResource("39")
+musica_menu = ExtResource("40")
+musica_ambiente = ExtResource("41")
+musica_chefe = ExtResource("42")
+alarme = ExtResource("25")
+musica_enfermagem = ExtResource("43")
+musica_lula = ExtResource("44")
+musica_ti = ExtResource("45")
+game_over = ExtResource("46")
+chave_drop = ExtResource("47")
+zumbi_ambiente = ExtResource("48")

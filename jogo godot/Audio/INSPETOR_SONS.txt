@@ -1,0 +1,35 @@
+Scripts/radio_coordenador.gd: Som radio
+Scripts/player.gd: Som passo, Som pular, Som dano, Som morte, Som cura
+Scripts/InventarioJogo.gd: Som coletar
+Scripts/lanterna.gd: Som lanterna, Som pilha, Som coletar
+Scripts/combate_eletrico.gd: Som choque, Som erro
+Fases/caixa_dialogo.gd: Som dialogo, Som letra, Som avancar, Som fim_dialogo
+Scripts/desafio_notebook.gd: Som hacker, Som tecla, Som acerto, Som falha
+Scripts/interface_inventario.gd: Som dialogo, Som fim_dialogo
+Scripts/fusivel.gd: Som coletar
+Scripts/interacao.gd: Som fusivel, Som quadro
+Scripts/Chefes/chave_chefe.gd: Som coletar
+Scripts/Guindaste.gd: Som guindaste, Som impacto
+Scripts/painel_guindaste.gd: Som quadro
+Fases/botao_guindaste.gd: Som quadro
+Scripts/zombi.gd: Som zumbi
+Scripts/vida_zumbi.gd: Som choque
+tentaculo.gd: Som tentaculo, Som impacto
+Fases/lula_boss.gd: Som zumbi, Som impacto, Som tinta
+Scripts/Chefes/zelador.gd: Som alarme, Som choque, Som impacto, Som agua
+Scripts/Chefes/professor_exe.gd: Som papel, Som choque, Som quadro
+Scripts/Chefes/ataque_procedural.gd: Som splash, Som escorregar
+Scripts/porta_generica.gd: Som porta
+Scripts/porta_enfermagem.gd: Som porta, Som bloqueado
+Scripts/porta_passagem.gd: Som porta
+Scripts/caminhosalas.gd: Som porta
+Scripts/entrada_cena_2.gd: Som porta
+Scripts/interacaobb.gd: Som agua
+Scripts/explosao_inicial.gd: Som impacto
+Scripts/ControleMenu.gd: Som Menu Mover, Som Iniciar, Som Continuar, Som Menu Confirmar
+Audio/biblioteca_audio.tres: padrões globais e músicas
+
+Player: Som Game Over
+Zumbi: Som Resmungo e intervalos de resmungo
+ContinuarAposLula: Som Chave Drop
+Lula: Corpos Ignorados Pela Tinta (selecionar StaticBody2D)
