@@ -1,0 +1,48 @@
+CAMPUS ZONE — STELLA E COOPERATIVO
+
+Abra este conjunto completo: extraia o ZIP em uma pasta nova e importe CampusZone_Stella_Coop/project.godot no Godot. Aguarde a importação e pressione F5. Conecte dois controles para o modo cooperativo.
+
+O QUE FOI CORRIGIDO
+A versão enviada continha o HUD atualizado junto com scripts antigos de cooperativo e coleta. O código antigo removia a lanterna/combate do P2, coletava ferramentas apenas para o P1 e entregava a lanterna da Stella usando a referência fixa do P1.
+
+Agora a conversa registra quem a iniciou antes das falas. A lanterna única da Stella é entregue a esse jogador, com a bateria totalmente carregada. Se o P2 conversa, somente ele recebe; se o P1 conversa, somente ele recebe. A chave da enfermaria permanece compartilhada como item da história.
+
+As coletas identificam o controle/jogador que interagiu. Notebook, alicate, armas, lanternas e bateria possuem estados por jogador. As portas verificam as ferramentas de quem interage. Abrir uma passagem beneficia a equipe. O jogador sem lanterna continua com o indicador vazio até obter uma lanterna própria. A troca de lanterna deixa a anterior no cenário para o outro jogador recolher.
+
+O seu Scripts/interface.gd foi preservado integralmente nesta correção.
+
+Também foram reunidas as correções anteriores do painel/botão do guindaste, checkpoint por jogador, consulta individual do inventário e reset ao voltar do fim da demo para o menu. Os scripts precisam ser atualizados juntos para evitar misturar versões incompatíveis.
+
+VALIDAÇÃO
+Godot 4.7.2, testes headless com controles simulados: 57 verificações aprovadas. Incluem interação real com a área da Stella pelo P2, entrega exclusiva e carregada, entrega ao P1, coleta de notebook pelo P2, consulta de ferramentas nas portas, baterias independentes, guindaste em ambos os papéis, HUD e coleta solo. Testado também retorno real do fim da demo ao menu com reset. As salas cena_2, salaenfermagem, corredor1 e final carregaram e passaram pelas verificações de presença/posição do HUD.
+Não testado fisicamente com dois controles nem no navegador.
+
+PUBLICAÇÃO
+Este ZIP contém o projeto editável. A pasta modoweb da versão anterior continha uma exportação antiga e não foi incluída: exporte novamente para Web em uma pasta nova antes de atualizar o itch.io. O ZIP publicado deve conter index.html e os arquivos gerados pela nova exportação.
+
+TESTE NO COMPUTADOR
+Inicie uma nova partida cooperativa. Faça o P2 iniciar a primeira conversa com Stella: ele deve receber a lanterna carregada, enquanto o P1 fica sem ela. Depois pegue notebook com um e alicate com o outro, conferindo quem pode operar cada porta/grade. Reinicie uma partida para testar a primeira conversa com o P1.
+
+ARQUIVOS ATUALIZADOS
+Scripts/painel_guindaste.gd
+Scripts/player.gd
+Scripts/caminhosalas.gd
+Scripts/interacaobb.gd
+Scripts/lanterna_coletavel.gd
+Scripts/arma_coletavel.gd
+Scripts/cooperativo.gd
+Scripts/lanterna.gd
+Scripts/ControleMenu.gd
+Scripts/alicate.gd
+Scripts/fusivel.gd
+Scripts/combate_eletrico.gd
+Scripts/interface_inventario.gd
+Scripts/consulta_inventario.gd
+Scripts/interacao.gd
+Scripts/porta_generica.gd
+Fases/caixa_dialogo.gd
+Fases/botao_guindaste.gd
+Fases/fim_demo.gd
+Fases/progresso_jogo.gd
+Scripts/interacoes_apos_explosao.gd
+Scripts/configuracao_sala2.gd

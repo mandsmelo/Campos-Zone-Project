@@ -1,0 +1,44 @@
+NOTA: este documento registra a versão anterior. Para áudio, saves e modo chefes, leia LEIA_PRIMEIRO_AUDIO_E_SAVE.md.
+
+CAMPUS ZONE — BARRAS, TINTA E CENAS VISUAIS PERSONALIZÁVEIS
+
+COMO ABRIR
+Extraia em uma pasta nova e importe project.godot. O projeto está na raiz do ZIP para facilitar a extração. F5 inicia a campanha. Para testar diretamente a batalha de TI, abra Cenas/final_ti.tscn, selecione ControleBatalha, marque Fornecer Equipamento Teste e use F6. Para dupla nesse teste, conecte dois controles e marque Testar Cooperativo Ao Iniciar. Deixe essas duas opções desmarcadas antes de publicar.
+Para testar a Lula, abra Fases/final.tscn e use F6.
+
+NOVOS CAMPOS PARA SUA ARTE
+Em Zelador: Cena Bola Guiada, Cena Bola Explosiva, Cena Gota e Cena Poca Agua.
+Em ProfessorExe: Cena Folha.
+Na Lula: Cena Bola Tinta e Cena Poca Tinta.
+Quando o campo estiver vazio, permanece o efeito desenhado por código. Quando você arrastar uma cena .tscn válida, aquela cena fornece o visual e o desenho padrão daquele efeito não é exibido. Os movimentos, o tempo de vida e as regras de dano continuam no controlador. Fragmentos e poças herdam os visuais escolhidos no chefe.
+
+COMO PREPARAR UMA CENA VISUAL NO FUTURO
+Crie uma cena com raiz Node2D e um Sprite2D ou AnimatedSprite2D como filho. Coloque a arte centralizada em (0, 0). Salve como .tscn e arraste para o campo correspondente do chefe. Não precisa adicionar script de movimento ou dano à cena visual.
+Colisor é opcional: sem ele, o sistema usa o raio padrão do efeito. Para definir outro tamanho, acrescente uma Area2D com uma CollisionShape2D circular centralizada na origem. O sistema lê o tamanho e mantém sua própria detecção; não é necessário configurar camadas, máscaras ou sinais. Para outras formas, o controlador usa um raio aproximado a partir do tamanho da forma. Use uma única forma de colisão para esse ajuste.
+AnimatedSprite2D: deixe selecionada a animação que deseja reproduzir. Ela será iniciada quando o efeito for criado. A folha personalizada continua com a ondulação visual.
+Essas cenas são substituições visuais, não novos sistemas independentes de projéteis. Evite adicionar scripts que também movimentem ou causem dano, para não duplicar comportamento.
+
+BARRAS DOS CHEFES
+Zelador: barra amarela no topo central, sem nome. Ela diminui quando o choque sobre uma poça provoca uma sobrecarga. Choque seco continua apenas paralisando, preservando a mecânica anterior.
+Lula: barra rosa com o mesmo tamanho. Usa a quantidade inicial de tentáculos como máximo e diminui a cada tentáculo destruído definitivamente. Ao eliminar o último, a barra chega a zero, mas o golpe final da garra na Lula continua necessário, como antes.
+Nos scripts dos chefes: Cor Barra, Texto Titulo Barra (vazio por padrão) e Cena Titulo Barra (opcional, com raiz Control) permitem personalizar futuramente a identificação sem mudar o código. O componente reutilizado é Scripts/Chefes/barra_chefe.gd.
+
+ZELADOR
+Agora o jogador dentro do alcance de abraço é prioridade imediata, mesmo se o Zelador estivesse preparando uma rajada. Não precisa esperar o temporizador de investida. O robô para, executa ataqueja e aplica dano no frame configurado; não dispara água durante o abraço. O alcance padrão foi ajustado para 58 e o intervalo de abraço próximo é configurável.
+A animação dano fica repetindo durante todo o tempo de paralisação elétrica. O robô fica com a cor normal durante o choque, sem vermelho. A pista azul quando ele está sobre uma poça foi mantida.
+A bola guiada, as explosivas, a progressão de dificuldade, a estação e o quadro continuam funcionando como na versão anterior.
+
+TINTA DA LULA
+A Lula espera 18 segundos antes de iniciar os tiros, dando tempo para trabalhar com o guindaste. Ela usa a animação ataque e dispara no mesmo frame de impacto já configurado para o tapa (o valor da cena é 4, contando a partir de zero).
+Se não há jogadores perto, esse movimento lança UMA bola de tinta. Na dupla, os alvos se alternam; no solo, é o único jogador. A bola mira a posição do jogador no instante do disparo, sem perseguição posterior.
+A sequência começa com uma bola, aumenta com o tempo e com cada tentáculo destruído, até o máximo configurado de quatro. As bolas não saem todas juntas: cada uma exige uma nova animação, com intervalo entre lançamentos de três segundos por padrão.
+Entre sequências, o intervalo inicial é de 12 segundos e diminui conforme os tentáculos são eliminados. Quando resta um terço ou menos dos tentáculos, o intervalo chega a três segundos. A quantidade, todos os intervalos, velocidade, origem do disparo e duração das poças estão no Inspetor da Lula.
+Se alguém chega perto, o tapa tem prioridade. Se o jogador se aproximar durante a preparação de um tiro, o impacto vira tapa em vez de criar uma bola em cima dele.
+A bola de tinta não retira vida diretamente: ao colidir ou terminar seu tempo, deixa uma poça escura por 12 segundos. A poça provoca um escorregão em direção à região de ataque do tentáculo exposto mais próximo. Se não há tentáculos expostos, o destino é a frente da Lula, dentro da área de seu tapa.
+O escorregão usa o movimento físico do player e respeita paredes: não teletransporta e não causa dano por conta própria. O dano continua dependendo do ataque real do tentáculo ou da Lula. Há um intervalo compartilhado por jogador para evitar puxões contínuos em poças sobrepostas. Quem está operando o guindaste não é puxado enquanto está preso ao painel.
+Ao morrer, a Lula remove seus tiros e poças. A transição para a batalha de TI e o final da demo depois dos dois chefes foram mantidos.
+
+VALIDAÇÃO
+Godot 4.7.2, modo headless: 30 verificações novas aprovadas, mais 34 verificações de regressão da versão anterior. Incluem abraço próximo, loop/cor do choque, barras, cenas personalizadas de projéteis/folha/fragmentos/poças, colisor opcional, fallback vazio, atraso e progressão da tinta, escorregão sem dano direto, destino do escorregão, cooldown e prioridade do tapa.
+A transição da Lula para TI também foi testada. As duas salas rodaram em simulação sem erros de script. A sala da Lula ainda apresenta o aviso de navegação já existente no projeto original.
+Não houve inspeção visual renderizada nem teste físico com dois controles. Ajuste o tamanho da sua arte, os frames e o equilíbrio de dificuldade jogando no seu computador antes de exportar novamente para Web.

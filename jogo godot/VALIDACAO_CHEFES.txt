@@ -1,0 +1,103 @@
+NOTA: este documento registra a versão anterior. Para áudio, saves e modo chefes, leia LEIA_PRIMEIRO_AUDIO_E_SAVE.md.
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Checkpoint pronto: finalTI | Posição: (245.0, 491.0) | Vida: 3
+OK: Zelador abraça imediatamente quem encosta, sem esperar a investida
+OK: Abraço próximo não dispara água
+OK: Animação de dano em loop durante choque
+OK: Sem vermelho durante paralisação
+OK: Barra do Zelador sem nome
+OK: Barra do Zelador inicia cheia
+OK: Sobrecarga reduz barra do Zelador
+OK: Cena visual do Inspector substitui desenho da bola
+OK: Fragmentos herdam cena personalizada
+OK: Poça herda cena personalizada
+OK: Folha customizada mantém ondulação
+OK: Campo vazio mantém efeito padrão
+OK: Colisor circular opcional da cena define raio do projétil
+OK: Poça personalizada conserva raio do seu colisor
+PAINEL: Painel ativo: /root/final/BatalhaLula/painel
+TENTÁCULOS: Buracos criados: 10
+WARNING: Navigation map synchronization had 4 edge error(s).
+More than 2 edges tried to occupy the same map rasterization space.
+This causes a logical error in the navigation mesh geometry and is commonly caused by overlap or too densely placed edges.
+Consider baking with a higher 'cell_size', greater geometry margin, and less detailed bake objects to cause fewer edges.
+Consider lowering the 'navigation/2d/merge_rasterizer_cell_scale' in the project settings.
+This warning can be toggled under 'navigation/2d/warnings/navmesh_edge_merge_errors' in the project settings.
+     at: _build_step_find_edge_connection_pairs (modules/navigation_2d/2d/nav_map_builder_2d.cpp:148)
+OK: Barra da Lula usa total de tentáculos
+OK: Barra rosa da Lula reutiliza o mesmo componente
+OK: Lula respeita atraso inicial para operar guindaste
+OK: Disparo usa animação de ataque antes do impacto
+OK: Lula lança uma bola por impacto, sem rajada simultânea
+OK: Sequência inicial tem uma bola
+OK: Tempo aumenta sequência para duas bolas
+TENTÁCULOS: Restantes: 9
+OK: Destruir tentáculo reduz barra da Lula
+OK: Tentáculo destruído aumenta sequência
+OK: Tinta aceita cena personalizada de poça
+OK: Poça de tinta causa movimento sem tirar vida
+OK: Sem expostos, escorregão aponta para a frente da Lula
+OK: Poça respeita cooldown compartilhado do jogador
+OK: Com tentáculo exposto, destino é sua região de ataque
+OK: Poucos tentáculos: intervalo de três segundos
+LULA: Golpe aplicado: 2 corações | Força do recuo: 900.0
+OK: Perto da Lula recebe tapa em vez de projétil
+RESULTADO V3: 30 verificações / 0 falhas
+
+REGRESSÃO:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Checkpoint pronto: finalTI | Posição: (245.0, 491.0) | Vida: 3
+OK: P2 criado
+OK: Sem mensagens/dicas no rodapé
+OK: Não dispara na animação parada
+OK: Não dispara antes do frame configurado
+OK: Fase 1: uma guiada e uma explosiva
+OK: Jato giratório removido
+OK: Guiada escolhe jogador real
+OK: Explosiva mira um jogador em vez de direção aleatória
+OK: Frame não duplica a rajada
+OK: Guiada muda de direção para seguir alvo
+OK: Guiada troca para sobrevivente se alvo morrer
+OK: Guiada expira em poça sem fragmentos
+OK: Dano eleva para fase 2
+OK: Dupla recebe explosivas em direções distintas
+OK: Tempo eleva para fase 3 com tiros extras
+OK: Sem projéteis durante aviso de investida
+OK: Aviso entra na investida rápida
+OK: Investida move o corpo
+OK: Choque interrompe investida
+OK: Abraço não causa dano antes do frame
+OK: Abraço causa dano no frame correto e não atira
+OK: Professor não pisca desligado durante ciclos ativos
+OK: Choque ainda desliga visual
+OK: Após choque retorna ao parado
+OK: Rádio usa contexto da sala nova
+OK: Rádio explica robô, servidor e infecção incomum
+OK: Conversa real do rádio pausa ambos os jogadores
+OK: Conversa registra contexto e devolve controle à dupla
+OK: Modo solo mira jogador único
+OK: Professor desligado sozinho não encerra demo
+OK: Zelador sozinho não encerra demo
+OK: Final da demo dispara depois dos dois chefes
+OK: Final retorna ao menu
+OK: Retorno limpa progresso
+RESULTADO V2: 34 verificações / 0 falhas
+
+TRANSIÇÃO:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAINEL: Painel ativo: /root/final/BatalhaLula/painel
+TENTÁCULOS: Buracos criados: 10
+WARNING: Navigation map synchronization had 4 edge error(s).
+More than 2 edges tried to occupy the same map rasterization space.
+This causes a logical error in the navigation mesh geometry and is commonly caused by overlap or too densely placed edges.
+Consider baking with a higher 'cell_size', greater geometry margin, and less detailed bake objects to cause fewer edges.
+Consider lowering the 'navigation/2d/merge_rasterizer_cell_scale' in the project settings.
+This warning can be toggled under 'navigation/2d/warnings/navmesh_edge_merge_errors' in the project settings.
+     at: _build_step_find_edge_connection_pairs (modules/navigation_2d/2d/nav_map_builder_2d.cpp:148)
+TENTÁCULOS: Novos tentáculos surgindo: 4 | Restantes: 10
+Checkpoint pronto: finalTI | Posição: (245.0, 491.0) | Vida: 3
+TRANSIÇÃO LULA PARA DOIS CHEFES SEM FINAL: OK

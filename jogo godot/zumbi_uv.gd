@@ -13,6 +13,7 @@ func _physics_process(delta: float) -> void:
 	var fonte: Node2D = encontrar_uv(delta)
 
 	if is_instance_valid(fonte):
+		_vocalizar_ao_andar(delta)
 		fugir_da_uv(fonte, delta)
 		return
 

@@ -1,7 +1,10 @@
 # Integração atualizada para a API 3.0.0
 
-Fonte: https://github.com/mandsmelo/Campos-Zone-Project.git
+Fonte: https://github.com/mandsmelo/MLCB_Campos-Zone.git
 Commit conferido: 61f6cdbbbad3e4d00a4441cea5b60164ac059b6f
+
+Esta versão substitui a integração anterior. NÃO é necessário instalar ou
+executar Ollama/Qwen: o chatbot agora recupera respostas da base semântica.
 
 ## Primeira execução no Windows
 
@@ -57,35 +60,3 @@ informado. Testes Godot 4.6.3 com servidor HTTP simulado para saúde, chatbot,
 previsão e erro de rede. O download dos embeddings e a execução real de Chroma e
 scikit-learn precisam ser concluídos no seu computador. A configuração original
 de versão Godot 4.7 foi preservada.
-
-
-## Atualização: perguntas sobre botões
-
-A Godot envia o campo opcional controles junto da pergunta. Ele é construído pelo
-InputMap em tempo de execução. Quando uma tecla mudar no jogo, a próxima pergunta
-receberá o novo vínculo. Não é necessário reindexar apenas para mudar uma tecla.
-
-Perguntas como "Qual botão clico para interagir?", "Como faço para correr?" e
-"Quais são os comandos?" recebem os vínculos exatos. As outras perguntas continuam
-na busca semântica. As respostas de comandos não precisam do modelo de embeddings
-estar disponível, mas a API Python precisa estar em execução.
-
-No /docs, sem o campo controles, a API usa api/controles_padrao.json, preenchido
-com os botões das fotos enviadas. Para testar, envie:
-{"pergunta":"Qual botão clico para interagir?"}
-Para testar uma tecla alterada sem mudar o jogo:
-{"pergunta":"Qual botão clico para interagir?","controles":{"interagir":["Teclado: E"]}}
-Um mapa enviado substitui os padrões; ações ausentes são informadas sem vínculo.
-O arquivo api/comandos.py trata essas perguntas e api/servidor.py o integra à rota.
-Também foram atualizadas as respostas sobre comandos na base JSON. Ao reutilizar
-um ambiente existente, reconstrua o banco com a indexação e reinicie o servidor.
-
-Mapa das fotos: WASD/analógico esquerdo para movimento; Shift/R2/RT para rastejar;
-Espaço/X/A para pular; Ctrl/R1/RB para correr; L2/LT para lanterna; Círculo/B para
-interagir; direcional cima para rádio; direcional esquerda para inventário;
-F/L1/LB para atirar. O inventário e os equipamentos de P2 continuam com as
-limitações descritas em LEIA_COOPERATIVO.md; conhecer o botão não libera funções.
-
-Validação adicional: comandos padrão, mapa enviado, remapeamento para E em tempo
-de execução, ação sem vínculo, consultas não relacionadas e leitura do InputMap
-real na Godot. A rota FAQ também foi validada isoladamente para esse desvio.
